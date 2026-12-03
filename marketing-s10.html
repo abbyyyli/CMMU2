@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" data-bilingual="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>Advertising, Events and Public Relations | CMMU Study Notes</title><style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--tone-ffffff); }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: var(--tone-ffffff); background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--tone-ffffff); font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: var(--tone-ffffff); text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: var(--tone-ffffff); background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Marketing interactions: same CMMU palette, different learning mechanics */
+body {margin:0}
+.doc h2 {border-top:1px solid var(--line);padding-top:1.35rem;margin-top:2.5rem}
+.doc h2#map {border-top:0;padding-top:0}
+.doc h3 {margin-top:1.7rem}
+.doc > .hero {border-bottom:1px solid var(--line)}
+.hero .lead {max-width:68ch}
+.m-widget {background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:1.3rem 0 1.6rem;padding:18px}
+.m-widget h4 {font-family:var(--serif);font-size:1.12rem;margin:0 0 3px}
+.m-widget .mw-sub {margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.m-widget .m-grid {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.m-control {margin:.6rem 0 1.1rem}
+.m-control label{display:flex;gap:8px;align-items:baseline;justify-content:space-between;font-size:.88rem;font-weight:500}
+.m-control output{font-family:var(--mono);color:var(--accent-ink);font-weight:700}
+.m-control input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;min-height:23px}
+.m-pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.m-pillrow button,.m-action,.flash button {font:500 .85rem var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--paper);cursor:pointer}
+.m-pillrow button:hover,.m-action:hover,.flash button:hover{border-color:var(--accent)}
+.m-pillrow button[aria-pressed=true] {background:var(--accent);color:var(--tone-ffffff);border-color:var(--accent)}
+.m-action {border-color:var(--accent);color:var(--accent-ink)}
+.m-action.primary{background:var(--accent);border-color:var(--accent);color:var(--tone-ffffff)}
+.m-answer{background:var(--tint);padding:13px 15px;border-radius:9px;line-height:1.6;font-size:.88rem}
+.m-answer b{color:var(--accent-ink)}
+.m-answer p{margin:5px 0 0}
+.m-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.m-two>div {background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.m-two strong{display:block;color:var(--accent-ink)}
+.m-two small{color:var(--muted)}
+.m-interact-note{font-size:.78rem;color:var(--muted);margin-top:12px;line-height:1.55}
+.bcg-svg {width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;border:1px solid var(--line);border-radius:8px;background:var(--tone-ffffff)}
+.bcg-svg text{font-family:var(--sans)}
+.bcg-svg .bq-label{font-weight:700;font-size:13px;fill:var(--tone-3a2830)}
+.bcg-svg .bq-axis{font-size:10px;fill:var(--tone-77636e)}
+.bcg-point{stroke:var(--tone-ffffff);stroke-width:3;filter:drop-shadow(0 1px 2px var(--tone-887766))}
+.m-feedback{min-height:65px;margin:12px 0;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:.9rem}
+.m-feedback.good{border-color:var(--tone-88bb9c);background:var(--tone-eff9f1)}
+.m-feedback.bad{border-color:var(--tone-dfb6ac);background:var(--tone-fff3ee)}
+.m-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.m-choices button{font:500 .89rem var(--sans);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:12px 9px;cursor:pointer;min-height:50px}
+.m-choices button:hover,.m-choices button:focus-visible{border-color:var(--accent)}
+.m-choices button.correct{border-color:var(--tone-70ae85);background:var(--tone-eff9f1)}
+.m-choices button.incorrect{border-color:var(--tone-cf8877);background:var(--tone-fff1ed)}
+.m-choices button:disabled{cursor:default;opacity:.88}
+.m-progress{font-size:.81rem;color:var(--muted)}
+.decision-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+.decision-step{font:500 .79rem var(--sans);color:var(--fg);border:1px solid var(--line);border-top:4px solid var(--tone-b5a4a9);background:var(--tone-ffffff);border-radius:8px;min-height:95px;padding:10px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;line-height:1.4}
+.decision-step b{color:var(--accent-ink);font-size:.75rem}
+.decision-step span{font-size:.74rem;color:var(--muted)}
+.decision-step.active{border-color:var(--accent);background:var(--tint)}
+.decision-step.long{border-top-color:var(--tone-53866c)}
+.decision-step.quick{border-top-color:var(--tone-d6ba68)}
+.decision-step.optional{border-top-color:var(--tone-c7bcc0)}
+.weight-row{display:grid;grid-template-columns:140px minmax(0,1fr) 52px;align-items:center;gap:8px;font-size:.85rem;margin:10px 0}
+.weight-track{height:17px;border-radius:6px;background:var(--panel);overflow:hidden}
+.weight-fill{height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .25s}
+.weight-row:nth-of-type(2) .weight-fill{background:var(--tone-6f99ba)}
+.weight-row:nth-of-type(3) .weight-fill{background:var(--tone-86ad95)}
+.weight-row:nth-of-type(4) .weight-fill{background:var(--tone-ceb17d)}
+.m-funnel{display:flex;flex-direction:column;align-items:center;gap:9px;margin:14px 0}
+.funnel-level{background:var(--accent);min-width:16%;max-width:100%;height:57px;color:var(--tone-ffffff);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:12px;transition:width .25s;white-space:nowrap;padding:0 5px;text-align:center}
+.funnel-level:nth-child(2){background:var(--tone-ba8299)}
+.funnel-level:nth-child(3){background:var(--tone-987a92)}
+.funnel-level strong{font-size:1.06rem}
+.flash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.flash{min-height:102px;perspective:700px}
+.flash button{height:100%;width:100%;text-align:left;padding:14px 16px;display:block;transition:background .15s}
+.flash button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.flash .front{display:block;font-weight:700;color:var(--accent-ink);font-size:.94rem}
+.flash .back{display:none;font-weight:400;margin-top:8px;font-size:.83rem;color:var(--fg);line-height:1.5}
+.flash button[aria-pressed=true] .back{display:block}
+.flash button[aria-pressed=true] .front{color:var(--fg)}
+.mnemonic{padding:10px 13px;border-left:3px solid var(--accent);margin:.9rem 0;background:var(--paper)}
+.zhtext{color:var(--accent-ink)}
+.doc .note-small{font-size:.8rem}
+.chapterline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0}
+.chapterline span{font-size:.81rem;border:1px solid var(--line);border-radius:99px;background:var(--tone-ffffff);padding:5px 9px}
+.chapterline i{font-style:normal;color:var(--accent)}
+@media(max-width:760px){
+ .m-widget{padding:13px}
+ .m-widget .m-grid,.m-two,.flash-grid{grid-template-columns:minmax(0,1fr)}
+ .decision-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .weight-row{grid-template-columns:111px minmax(0,1fr) 36px;font-size:.76rem}
+ .m-choices{grid-template-columns:minmax(0,1fr)}
+ .decision-step{min-height:66px}
+ .funnel-level{font-size:.78rem}
+}
+@media(max-width:460px){.hero h1{font-size:1.7rem}.decision-flow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.weight-fill,.funnel-level{transition:none}}
+
+/* Small, restrained retrieval disclosures; Chinese glossary remains persistent. */
+.m-reveal{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.91rem}
+.m-reveal summary{cursor:pointer;color:var(--accent-ink);font-weight:600;line-height:1.55}
+.m-reveal p{margin:10px 0 2px;font-size:.91rem;line-height:1.7}
+
+.sessions a.pill[href]:not([aria-current=page]):hover,
+.sessions a.pill[href]:not([aria-current=page]):focus-visible{
+ background:var(--tone-fceef2);border-color:var(--tone-b86b7b);color:var(--tone-8e4357);
+}
+.sessions a.pill[href]:not([aria-current=page]):focus-visible{outline:2px solid var(--tone-b86b7b);outline-offset:2px}
+
+/* These elements extend the existing S4 design rather than replacing it. */
+.doc h2{scroll-margin-top:90px}.doc h3{scroll-margin-top:95px}
+.chapterline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:1.1rem 0;font-size:.84rem}
+.chapterline>span{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 11px;font-weight:500}
+.chapterline>i{font-style:normal;color:var(--accent);font-weight:800}
+.s5-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:1rem 0}
+.s5-cards>div{background:var(--paper);border:1px solid var(--line);padding:13px 15px;border-radius:10px}
+.s5-cards b{display:block;color:var(--accent-ink)}.s5-cards p{font-size:.87rem;line-height:1.55;margin:5px 0 0}
+.mw{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 18px;margin:1.3rem 0 1.7rem}
+.mw h4{font-family:var(--serif);font-size:1.05rem;margin:0 0 4px}
+.mw>.sub{font-size:.86rem;margin:0 0 12px}
+.mw-label{color:var(--accent-ink);text-transform:uppercase;letter-spacing:.13em;font-size:.68rem;font-weight:700;margin:0 0 4px}
+.s5-muted{font-size:.82rem;color:var(--muted)}
+.s5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s5-grid .field{min-width:0}
+.s5-grid label{font-size:.81rem;color:var(--muted);display:block;margin-bottom:5px}
+.s5-grid input[type=number],.s5-grid select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--bg);font:500 .93rem var(--sans);color:var(--fg)}
+.mw select{font:500 .88rem var(--sans);border:1px solid var(--line);padding:7px 9px;background:var(--paper);border-radius:7px;color:var(--fg)}
+.result{background:var(--tint);border-radius:9px;padding:11px 14px;margin-top:12px}
+.result strong{color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.result p{margin:0;font-size:.86rem;line-height:1.55}
+.result .big{font:700 1.2rem var(--serif);margin-bottom:5px}
+.buttonrow{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 12px}
+.buttonrow button{font:500 .8rem var(--sans);border:1px solid var(--line);color:var(--muted);padding:7px 10px;border-radius:7px;background:var(--paper);cursor:pointer}
+.buttonrow button:hover,.buttonrow button:focus-visible{background:var(--tint);border-color:var(--accent);color:var(--accent-ink)}
+.buttonrow button[aria-pressed=true]{background:var(--accent);color:var(--tone-ffffff);border-color:var(--accent)}
+.seg-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:1rem 0}
+.seg-flow>div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 9px;text-align:center}
+.seg-flow>b{display:none}
+.seg-flow strong{display:block;color:var(--accent-ink);font-size:.88rem}.seg-flow small{display:block;color:var(--muted);margin-top:4px;font-size:.77rem;line-height:1.45}
+.mapbox{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(170px,1fr);gap:12px;align-items:start;margin-top:10px}
+.mapbox svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.mapbox .mapexplainer{font-size:.84rem;line-height:1.55}.mapbox .mapexplainer p{margin:.25rem 0 .8rem}
+.mapbox .mapexplainer b{color:var(--accent-ink)}
+.mapbox text{font-family:var(--sans);fill:var(--fg)}
+.mapbox .axis{stroke:var(--muted);stroke-width:1.5}.mapbox .gridline{stroke:var(--line);stroke-dasharray:4 5}
+.mapbox .axislabel{fill:var(--muted);font-size:11px}.mapbox .brandlabel{font-size:12px;font-weight:600}
+.mapbox circle{stroke:var(--tone-ffffff);stroke-width:2;filter:drop-shadow(0 1px 1px var(--tone-00000033))}
+.value-chain{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0 12px;font-size:.84rem}
+.value-chain span{background:var(--tint);border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+.value-chain i{font-style:normal;color:var(--accent);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0}
+.kpi div{background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:.8rem;color:var(--muted)}
+.kpi b{display:block;color:var(--fg);font-size:1.03rem;font-variant-numeric:tabular-nums}
+.flashgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.flash button{display:block;width:100%;text-align:left;cursor:pointer;min-height:97px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--fg);font:500 .87rem/1.5 var(--sans)}
+.flash button:hover,.flash button:focus-visible{border-color:var(--accent);background:var(--tint)}
+.flash .front{display:block}.flash .back{display:none;font-weight:400}
+.flash button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.flash button[aria-pressed=true] .front{display:none}.flash button[aria-pressed=true] .back{display:block}
+.flash .back strong{color:var(--accent-ink)}
+.qa{display:flex;flex-direction:column;gap:6px}
+.qa details{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:500;font-size:.92rem;list-style:none;display:flex;gap:9px}
+.qa summary::before{content:'Q';color:var(--accent);font-weight:700}
+.qa details[open] summary{border-bottom:1px dashed var(--line)}
+.qa details p{margin:0;padding:10px 16px 12px 36px;font-size:.88rem}
+.qa-tools{margin:.6rem 0}
+.qa-tools button{font:500 .8rem var(--sans);border:1px solid var(--accent);border-radius:7px;background:var(--paper);padding:7px 11px;color:var(--accent-ink);cursor:pointer}
+.practice{border:1px dashed var(--accent);padding:12px 15px;border-radius:10px;background:var(--paper);margin:17px 0}
+.practice b{color:var(--accent-ink)}.practice p{margin:4px 0;font-size:.91rem}
+.note-small{font-size:.8rem;color:var(--muted)}
+@media(max-width:900px){.rail{inset:var(--header-height,64px) 0 0 0!important;max-height:calc(100vh - var(--header-height,64px))!important}}
+@media(max-width:700px){.mapbox{grid-template-columns:1fr}.s5-cards,.kpi{grid-template-columns:1fr 1fr}.seg-flow{grid-template-columns:1fr 1fr}}
+@media(max-width:510px){.s5-cards,.kpi,.s5-grid,.flashgrid{grid-template-columns:1fr}}
+@media print{.rail,.toc-btn,.buttonrow,.qa-tools{display:none!important}.wrap{display:block}.doc{max-width:none}.mw,.mapbox{break-inside:avoid}.flash .back{display:block}.flash .front{display:none}}
+</style>
+<style id="system-theme">
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-00000033: #00000033;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3a2830: #3a2830;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-53866c: #53866c;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6f99ba: #6f99ba;
+  --tone-6fae8b: #6fae8b;
+  --tone-70ae85: #70ae85;
+  --tone-7657a8: #7657a8;
+  --tone-77636e: #77636e;
+  --tone-7e6f74: #7e6f74;
+  --tone-86ad95: #86ad95;
+  --tone-887766: #887766;
+  --tone-88bb9c: #88bb9c;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-8e4357: #8e4357;
+  --tone-987a92: #987a92;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b5a4a9: #b5a4a9;
+  --tone-b86b7b: #b86b7b;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-ba8299: #ba8299;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-c7bcc0: #c7bcc0;
+  --tone-ceb17d: #ceb17d;
+  --tone-cf8877: #cf8877;
+  --tone-d6ba68: #d6ba68;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-dfb6ac: #dfb6ac;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-eff9f1: #eff9f1;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fceef2: #fceef2;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-fff1ed: #fff1ed;
+  --tone-fff3ee: #fff3ee;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-00000033: #00000055;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3a2830: #EEE4E6;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-53866c: #91C1A4;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6f99ba: #91B7D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-70ae85: #8CC3A0;
+    --tone-7657a8: #C3A5E8;
+    --tone-77636e: #BEACB2;
+    --tone-7e6f74: #BEACB2;
+    --tone-86ad95: #A0CAB0;
+    --tone-887766: #181215;
+    --tone-88bb9c: #78AA8C;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-8e4357: #E6B3BE;
+    --tone-987a92: #B39AAF;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b5a4a9: #A08C95;
+    --tone-b86b7b: #D79AA7;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-ba8299: #C89AAF;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-c7bcc0: #9D8D94;
+    --tone-ceb17d: #D6BC8D;
+    --tone-cf8877: #D39483;
+    --tone-d6ba68: #D6BA68;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-dfb6ac: #B77F70;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-eff9f1: #25372D;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fceef2: #35272D;
+    --tone-fdf9f9: #1D181A;
+    --tone-fff1ed: #382724;
+    --tone-fff3ee: #382724;
+    --tone-ffffff: #241E21;
+  }
+}
+</style>
+<style id="learning-revision">
+/* Reading additions use the established system palette and full body column. */
+.doc p,.doc li,.hero .lead{max-width:none}
+.doc h2,.doc h3{scroll-margin-top:calc(var(--header-height,80px) + 20px)}
+.doc .tbl{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.doc .tbl table{width:100%}
+.doc .tbl th{vertical-align:top}
+.doc .tbl td{vertical-align:top;overflow-wrap:break-word}
+.doc .method,.doc .flow{max-width:100%;flex-wrap:wrap}
+.answer-example{margin:1rem 0;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px}
+.answer-example>b{color:var(--accent-ink);font-size:.9rem}
+.answer-example p{margin:.5rem 0 0}
+.sessions a.pill:hover{background:var(--tint);color:var(--accent-ink);border-color:var(--accent)}
+@media(max-width:600px){.top-in{gap:8px 10px}.page-tools{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap;margin:0}.answer-example{padding:14px}.doc .tbl td,.doc .tbl th{min-width:130px}}
+</style><style id="midterm-components">
+.study-widget{margin:1.25rem 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.study-widget .mw-label{margin:0 0 .5rem;color:var(--accent-ink);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}
+.study-widget button{font:500 .86rem var(--sans);border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--fg);padding:8px 12px;cursor:pointer}
+.study-widget button:hover{background:var(--tint);border-color:var(--accent)}
+.study-widget button[aria-pressed=true]{background:var(--tint);color:var(--accent-ink);border-color:var(--accent)}
+.map-tools{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0}
+.plot{max-width:100%;margin:8px 0;background:var(--paper)}
+.plot svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.plot text{font-family:var(--sans);fill:var(--fg)}
+.plot .axis-title{font-size:17px;font-weight:600}
+.plot .axis-number,.plot .axis-end{font-size:16px;fill:var(--muted)}
+.plot .point-label{font-size:18px;font-weight:600}
+.plot .zh-svg{font-size:13px;fill:var(--muted)}
+.map-point{cursor:grab;touch-action:none;outline:none}
+.map-point.selected circle,.map-point:focus-visible circle{stroke:var(--fg);stroke-width:3}
+.map-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.map-controls label,.contribution-inputs label{display:block;min-width:0;font-size:.85rem;color:var(--fg)}
+.map-controls input{display:block;width:100%;accent-color:var(--accent);margin:.65rem 0 .25rem}
+.map-controls output{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.contribution-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contribution-inputs input{display:block;width:100%;min-width:0;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--fg);font-family:var(--mono)}
+.contribution-result{margin-top:1rem}.contribution-result p{margin:.5rem 0 0}.net-contribution{font-family:var(--mono);font-size:1.25rem}
+.doc p,.doc li,.hero .lead{max-width:none}
+.doc h2,.doc h3{scroll-margin-top:calc(var(--header-height,80px) + 20px)}
+.doc .tbl{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.doc .tbl td,.doc .tbl th{vertical-align:top}
+.doc .method,.doc .flow{max-width:100%;flex-wrap:wrap}
+.doc .hint>span{min-width:0}.doc a{overflow-wrap:break-word}
+.answer-example summary{font-weight:600;color:var(--accent-ink);cursor:pointer}
+@media(max-width:600px){.study-widget{padding:14px}.map-controls,.contribution-inputs{grid-template-columns:minmax(0,1fr)}.top-in{gap:8px 10px}.page-tools{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap;margin:0}}
+
+.question-brief{padding:14px 18px;background:var(--tint);border-radius:10px;border:1px solid var(--line);font-size:.92rem}
+.worked-answer{margin:1.2rem 0;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--paper)}
+.worked-answer .answer-label{font:600 .72rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 14px}
+.worked-answer>p:last-child{margin-bottom:0}
+.optional{margin:1.2rem 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px}
+.optional>summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}
+.optional[open]>summary{margin-bottom:1rem}
+.optional .study-widget{margin-bottom:0}
+@media(max-width:600px){.worked-answer{padding:16px}.question-brief,.optional{padding:12px 14px}}
+</style><style id="reading-design">
+:root{--example-bg:#EDF3F7;--example-line:#C4D5E0;--example-ink:#385E75;--extra-bg:#F5F3F4}
+@media(prefers-color-scheme:dark){:root{--example-bg:#202B33;--example-line:#405D70;--example-ink:#B5D5E8;--extra-bg:#252124}}
+.doc p,.doc li,.hero .lead{max-width:none}
+.reading-block{margin:18px 0;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.reading-block>p{margin:0 0 12px}.reading-block>p:last-child{margin-bottom:0}
+.reading-block>.reading-label,.case-story>.reading-label{font:650 .7rem var(--sans);text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px;color:var(--muted)}
+.reading-key{background:var(--tint);border-left:4px solid var(--accent)}
+.reading-key>.reading-label{color:var(--accent-ink)}
+.reading-key>p:not(.reading-label){font-weight:550}
+.reading-why{border-left:3px solid var(--line)}
+.reading-example,.case-story{background:var(--example-bg);border-color:var(--example-line);border-left:4px solid var(--example-line)}
+.reading-example>.reading-label,.case-story>.reading-label{color:var(--example-ink)}
+.reading-extra{background:var(--extra-bg);border-style:dashed;font-size:.92rem}
+.case-story{padding:20px 24px;border:1px solid var(--example-line);border-left:4px solid var(--example-line);border-radius:12px;margin:1.2rem 0}
+.case-story>p:last-child{margin-bottom:0}
+.example-table{border-top:3px solid var(--example-line);border-radius:10px}
+.example-table th{background:var(--example-bg);color:var(--example-ink)}
+.worked-answer,.answer-example{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--paper);border-radius:12px;padding:20px 24px;margin:1.2rem 0}
+.question-brief{background:var(--example-bg);border:1px solid var(--example-line);border-radius:10px;padding:16px 20px}
+.doc .abbr-full{font-size:.88em;font-weight:450;text-transform:none;letter-spacing:normal}
+.doc h2 .abbr-full,.doc h3 .abbr-full{color:var(--muted);font-family:var(--sans);font-size:.68em;line-height:1.55}
+.rail .abbr-full{display:none}
+.table-scroll-hint{font-size:.73rem;color:var(--muted);margin:0 0 6px;text-align:right}
+.reading-block>.reading-label{display:block}
+.case-source{font-size:.8rem;color:var(--muted)}
+.doc :is(h2,h3){scroll-margin-top:calc(var(--header-height,80px) + 20px)}
+.doc :is(.mw,.mk,.study-widget){border-top:3px solid var(--accent)}
+@media(max-width:600px){.reading-block,.case-story,.worked-answer,.answer-example{padding:16px}.question-brief{padding:14px}}
+</style><style id="bilingual-practice">
+/* Optional, distraction-free thinking prompts; hidden unless Practice mode is on. */
+.practice-toolbar{display:flex;justify-content:flex-end;margin-top:11px}
+.practice-toggle{font:500 .78rem var(--sans);padding:5px 11px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.practice-toggle:hover,.practice-toggle:focus-visible{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle .mode-state{font-weight:700}
+.practice-prompt[hidden]{display:none!important}
+.practice-prompt{border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--paper);padding:11px 15px;margin:1rem 0 1.7rem;font-size:.91rem;line-height:1.65}
+.practice-prompt strong{display:block;color:var(--accent-ink);font-size:.81rem;margin-bottom:2px}
+.practice-prompt p{margin:0}
+@media(prefers-reduced-motion:reduce){.practice-toggle{transition:none}}
+
+.page-tools{display:flex;align-items:center;gap:14px;margin-left:8px;flex-shrink:0}
+.page-tools .topswitch{margin-left:0}
+.page-tools .practice-toggle{font-size:.72rem;padding:5px 10px}
+.page-tools .practice-toggle>.zh-full{display:none!important}
+body.show-zh .page-tools .practice-toggle{white-space:normal}
+@media(max-width:560px){.top-in .sessions{order:2}.top-in .page-tools{order:3;flex-basis:100%;margin-left:0;justify-content:flex-end;padding-bottom:3px;gap:14px}.top-in .page-tools .topswitch{margin-left:0}.top-in{row-gap:6px}}
+@media print{.page-tools{display:none}}
+</style><style>
+/* Full Chinese support is additive; existing short Chinese aides remain. */
+body:not(.show-zh) .zh-full,body:not(.show-zh) .zh-svg{display:none!important}
+.zh-full{display:none;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important;letter-spacing:normal;text-transform:none;min-width:0;min-height:0;width:auto;height:auto;color:var(--accent-ink);font-family:var(--sans);font-size:.88em;font-weight:400;line-height:1.7;margin-top:5px;overflow-wrap:anywhere;white-space:normal}
+body.show-zh .zh-full{display:block}
+.zh-svg{display:none;font-size:9px;font-family:var(--sans);font-weight:400}
+body.show-zh .zh-svg{display:inline}
+.doc h1>.zh-full,.doc h2>.zh-full,.doc h3>.zh-full{font-size:.65em;line-height:1.5;font-weight:500}
+.doc h4>.zh-full{font-size:.78em}
+.top .zh-full{color:var(--accent-ink)}
+.top .zh-full,.rail .zh-full{font-size:.78em;line-height:1.4;margin-top:2px}
+button .zh-full,label .zh-full,.pb .zh-full{font-size:.78em;line-height:1.5;margin-top:2px}
+body.show-zh .pb{grid-template-columns:minmax(84px,112px) minmax(0,1fr) 76px}
+body.show-zh .g-stats dt{display:block}
+body.show-zh .g-stats dd{overflow-wrap:anywhere;white-space:normal}
+body.show-zh .g-stats dd .zh-full{font-size:.68em}
+body.show-zh .sl label{align-items:flex-start}
+body.show-zh .sl output{white-space:normal;text-align:right}
+body.show-zh .flow>span,body.show-zh .chapterline>span{white-space:normal;height:auto}
+body.show-zh .g-kicker .zh-full,body.show-zh .tag .zh-full{font-size:.9em}
+body.show-zh .chip{height:auto}
+body.show-zh .chip em .zh-full{color:inherit}
+body.show-zh .cmp-sel select{max-width:100%}
+.seg button[aria-checked="true"] .zh-full,.tabs button[aria-selected="true"] .zh-full{color:inherit}
+.topswitch{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap;color:var(--muted);font:500 .72rem var(--sans)}
+.topswitch input{appearance:none;width:28px;height:16px;border:1px solid var(--tone-d5c6ca);border-radius:999px;background:var(--tone-eee6e8);position:relative;cursor:pointer;flex:none}
+.topswitch input:after{content:"";position:absolute;width:10px;height:10px;left:2px;top:2px;background:var(--tone-ffffff);border-radius:50%;box-shadow:0 1px 2px var(--tone-77777755)}
+.topswitch input:checked{background:var(--accent)}
+.topswitch input:checked:after{left:14px}
+.topswitch input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){.top-in .crumbs{flex-basis:100%}.top-in .toc-btn{order:1}.top-in .topswitch{order:2;margin-left:0}.top-in .sessions{order:3;margin-left:auto}.top-in .sessions .pill{padding:3px 9px}body.show-zh .pb{grid-template-columns:85px minmax(0,1fr) 65px;gap:5px}.topswitch{font-size:.68rem}.top-in{gap:8px}}
+@media print{.topswitch{display:none}.zh-full{break-inside:avoid}}
+
+/* Session 5: the same full-Chinese switch, with local widget layout support. */
+.buttonrow button[aria-pressed=true] .zh-full{color:inherit}
+body.show-zh .kpi>div>.zh-full{font-size:.86em}
+body.show-zh .mapbox .zh-svg{font-size:10px;fill:var(--accent-ink)}
+body.show-zh .legend>span{display:grid;grid-template-columns:9px minmax(0,1fr);gap:3px 6px}
+body.show-zh .legend>span>.sw{align-self:center}
+body.show-zh .legend>span>.zh-full{grid-column:2;margin:0}
+body.show-zh .flash button{height:auto;min-height:125px}
+body.show-zh .qa summary{flex-wrap:wrap}
+body.show-zh .qa summary>.zh-full{flex-basis:100%;margin-left:21px}
+@media(max-width:560px){body.show-zh .kpi{grid-template-columns:minmax(0,1fr)}}
+</style><style id="bilingual-tones">
+:root{--tone-d5c6ca:#d5c6ca;--tone-eee6e8:#eee6e8;--tone-77777755:#77777755}
+@media screen and (prefers-color-scheme: dark){
+  :root{--tone-d5c6ca:#8B737F;--tone-eee6e8:#4B3E45;--tone-77777755:#00000066}
+  .topswitch input:after { background: var(--fg); }
+  .topswitch input:checked:after { background: var(--paper); }
+  .m-action.primary .zh-full, .m-pillrow button[aria-pressed="true"] .zh-full,
+  a.cta .zh-full, .risk b .zh-full, .hint b .zh-full, .tcard .tnum .zh-full { color: inherit; }
+}
+.m-choices button.correct .zh-full,.m-choices button.incorrect .zh-full{color:inherit}
+</style><style id="range-input">.field input[type=range]{width:100%;accent-color:var(--accent);margin:.4rem 0}</style>
+</head><body>
+<header class="top"><div class="top-in">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Study Notes<span class="zh-full" lang="zh-Hant">學習筆記</span></a><span>/</span><a href="marketing.html">Marketing<span class="zh-full" lang="zh-Hant">行銷學</span></a><span>/</span><b>Session 10<span class="zh-full" lang="zh-Hant">第 10 堂</span></b></nav>
+ <button class="toc-btn" type="button" id="tocBtn" aria-expanded="false" aria-controls="rail">Contents<span class="zh-full" lang="zh-Hant">目錄</span></button>
+ <nav class="sessions" aria-label="Sessions 9–12"><a class="pill" href="marketing-s9.html">S9</a><span class="pill" aria-current="page">S10</span><span class="pill off">S11</span><span class="pill off">S12</span></nav>
+<div aria-label="Reading tools" class="page-tools" role="group"><label class="topswitch" for="zhToggle" title="完整中文對照；英文與原有短註解保留"><input id="zhToggle" type="checkbox" role="switch" aria-label="顯示完整繁體中文對照">中文 <span id="zhModeLabel">OFF</span></label><button type="button" class="practice-toggle" id="practiceToggle" aria-pressed="false" title="Show or hide short questions within chapters">Practice mode <span class="mode-state" id="practiceState">Off</span><span class="zh-full" lang="zh-Hant">練習模式：關閉</span></button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail" aria-label="Chapter navigation"><p class="lbl">Contents<span class="zh-full" lang="zh-Hant">目錄</span></p><ol id="toc"></ol></aside>
+<main><article class="doc">
+<div class="hero"><p class="kick">Strategic Marketing Management · Session 10<span class="zh-full" lang="zh-Hant">策略行銷管理｜第 10 堂</span></p><h1>Advertising, Events and Public Relations<span class="zh-full" lang="zh-Hant">廣告、活動與公共關係</span></h1><p class="lead">Ads are expensive and easy to skip. This session asks what an ad really has to do, who should say it, where and for how much, how to tie every message to one theme, and when free but uncontrollable publicity, PR or an event is the better tool.<span class="zh-full" lang="zh-Hant">廣告很貴，又很容易被跳過。本章要回答：廣告到底要做到什麼、該由誰來說、放在哪裡、花多少錢、怎麼讓所有訊息串成同一個主題，以及什麼時候該改用免費但無法控制的公共報導、公關或活動。</span></p></div>
+
+<h2 id="map">Chapter map<span class="zh-full" lang="zh-Hant">本章地圖</span></h2>
+<div class="method"><span>What the ad must do<span class="zh-full" lang="zh-Hant">廣告要做什麼</span></span><i aria-hidden="true">→</i><span>What to say and how<span class="zh-full" lang="zh-Hant">說什麼、怎麼說</span></span><i aria-hidden="true">→</i><span>Who and where<span class="zh-full" lang="zh-Hant">誰來說、在哪說</span></span><i aria-hidden="true">→</i><span>How much to spend<span class="zh-full" lang="zh-Hant">花多少錢</span></span><i aria-hidden="true">→</i><span>One theme everywhere<span class="zh-full" lang="zh-Hant">處處同一主題</span></span><i aria-hidden="true">→</i><span>PR and events<span class="zh-full" lang="zh-Hant">公關與活動</span></span><i aria-hidden="true">→</i><span>Measure it<span class="zh-full" lang="zh-Hant">衡量成效</span></span></div>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>An ad <b>does not have to persuade, claim a USP or even be believable</b>. It has to reach a clear objective and leave the brand remembered. Publicity is more credible than any ad because nobody paid for it, but that is also why you cannot control it. Every tool, events included, needs objectives and KPIs, and digital makes them easiest to measure.<span class="zh-full" lang="zh-Hant">廣告<b>不一定要說服人、不一定要有 USP，甚至不一定要可信</b>。它要達成清楚的目標，並讓人記住品牌。公共報導比任何廣告都可信，因為沒有人付錢，但也正因如此你控制不了它。每一種工具，包括活動，都需要目標和 KPI，而數位工具最容易衡量。</span></p></div>
+<p class="note-small">Prices, platform names and company facts are as stated in class around 2021 and may have changed.<span class="zh-full" lang="zh-Hant">價格、平台名稱和公司資訊是 2021 年左右課堂上的說法，可能已經改變。</span></p>
+
+<h2 id="why">1. What does an ad have to do?<span class="zh-full" lang="zh-Hant">1. 廣告到底要做什麼？</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>There are two views. The traditional one says ads <b>persuade</b> by differentiating and making claims. The other says most ads simply build <b>awareness and remind</b> people. Think about how many ads you see that actually persuade you, and how few products can honestly claim a unique selling proposition.<span class="zh-full" lang="zh-Hant">廣告有兩種看法。傳統看法認為廣告靠差異化和提出主張來<b>說服</b>人；另一種看法認為大多數廣告只是在建立<b>知名度並提醒</b>大家。想想你看到的廣告有幾支真的說服了你，又有多少產品能誠實地宣稱自己有獨特銷售主張。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Does an ad need to…<span class="zh-full" lang="zh-Hant">廣告需要…</span></th><th scope="col">The lecturer's answer<span class="zh-full" lang="zh-Hant">老師的答案</span></th><th scope="col">Why<span class="zh-full" lang="zh-Hant">原因</span></th></tr></thead><tbody>
+<tr><td>be persuasive?<span class="zh-full" lang="zh-Hant">有說服力？</span></td><td>No, not necessarily<span class="zh-full" lang="zh-Hant">不一定</span></td><td>Coca-Cola and Pepsi mainly remind you they exist<span class="zh-full" lang="zh-Hant">Coca-Cola 和 Pepsi 主要是在提醒你它們還在</span></td></tr>
+<tr><td>have a USP <span class="zh">獨特銷售主張</span>?<span class="zh-full" lang="zh-Hant">有 USP（獨特銷售主張）？</span></td><td>No, not necessarily<span class="zh-full" lang="zh-Hant">不一定</span></td><td>Few products have a claim no rival can make<span class="zh-full" lang="zh-Hant">很少產品擁有對手無法提出的主張</span></td></tr>
+<tr><td>give a reason to believe (RTB)?<span class="zh-full" lang="zh-Hant">提供可信理由（RTB）？</span></td><td>No, not necessarily<span class="zh-full" lang="zh-Hant">不一定</span></td><td>Emotional and reminder ads often skip it<span class="zh-full" lang="zh-Hant">感性廣告和提醒型廣告常常不需要</span></td></tr>
+<tr><td>be repeated over and over?<span class="zh-full" lang="zh-Hant">一再重複播放？</span></td><td>No, not necessarily<span class="zh-full" lang="zh-Hant">不一定</span></td><td>An entertaining ad people choose to watch and share needs less repetition<span class="zh-full" lang="zh-Hant">大家主動看、主動分享的有趣廣告，不需要那麼多重複</span></td></tr>
+</tbody></table></div>
+<div class="reading-block reading-example"><p class="reading-label">Example · no USP needed<span class="zh-full" lang="zh-Hant">例子｜不需要 USP</span></p><p>A Bangkok burger ad: "Artisan · Return of the Chedi", two beef patties, triple cheddar, smoky bourbon BBQ sauce, <b>389 baht including fries</b>. No unique claim, just ingredients, a price and a pun on a film title and the Thai <i>chedi</i>. It can still make you hungry.<span class="zh-full" lang="zh-Hant">一則曼谷漢堡廣告：「Artisan · Return of the Chedi」，兩片牛肉、三重切達起司、煙燻波本 BBQ 醬，<b>389 泰銖含薯條</b>。沒有獨特主張，只有食材、價格，加上把電影片名和泰國佛塔 <i>chedi</i> 結合的雙關。它照樣能讓你肚子餓。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Type of advertising<span class="zh-full" lang="zh-Hant">廣告類型</span></th><th scope="col">What it does<span class="zh-full" lang="zh-Hant">作用</span></th><th scope="col">Example<span class="zh-full" lang="zh-Hant">例子</span></th></tr></thead><tbody>
+<tr><td><b>Primary demand</b> <span class="zh">品類需求</span><span class="zh-full" lang="zh-Hant">品類需求刺激</span></td><td>Grows the whole category<span class="zh-full" lang="zh-Hant">擴大整個品類</span></td><td>"Drink milk", "eat beef"; a beef ad asking "Why spend more time making dinner than eating it?"<span class="zh-full" lang="zh-Hant">「多喝牛奶」「多吃牛肉」；一則牛肉廣告問：「為什麼煮晚餐的時間比吃的時間還長？」</span></td></tr>
+<tr><td><b>Selective</b> <span class="zh">選擇性需求</span><span class="zh-full" lang="zh-Hant">選擇性刺激</span></td><td>Shows one brand's value against competitors<span class="zh-full" lang="zh-Hant">凸顯單一品牌勝過競爭者的價值</span></td><td>A brand explaining why it beats rivals<span class="zh-full" lang="zh-Hant">品牌說明自己為何比對手好</span></td></tr>
+<tr><td><b>Direct response</b><span class="zh-full" lang="zh-Hant">直接回應</span></td><td>Asks for action now<span class="zh-full" lang="zh-Hant">要求立刻行動</span></td><td>"Call now", "order today"<span class="zh-full" lang="zh-Hant">「現在就打電話」「今天下單」</span></td></tr>
+<tr><td><b>Delayed response</b><span class="zh-full" lang="zh-Hant">延遲回應</span></td><td>Builds demand and loyalty over time with imagery and features<span class="zh-full" lang="zh-Hant">用形象和特色，長期累積需求與忠誠</span></td><td>Most everyday brand ads<span class="zh-full" lang="zh-Hant">大部分日常品牌廣告</span></td></tr>
+<tr><td><b>Corporate</b><span class="zh-full" lang="zh-Hant">企業廣告</span></td><td>Promotes the company, not one brand<span class="zh-full" lang="zh-Hant">宣傳整家公司，而非單一品牌</span></td><td>A bank celebrating 100 years<span class="zh-full" lang="zh-Hant">銀行慶祝成立 100 年</span></td></tr>
+</tbody></table></div>
+<div class="study-widget" data-mk="choice-quiz" data-set="adtype"><p class="mw-label">Practice · Which type of advertising?<span class="zh-full" lang="zh-Hant">練習｜哪一種廣告類型？</span></p><p aria-live="polite" class="quiz-item qz-item"></p><div aria-label="Type of advertising" class="m-choices" role="group"></div><div aria-live="polite" class="m-feedback"></div><div class="qz-nav"><span class="m-progress"></span><button class="m-action quiz-next" type="button">Next item<span class="zh-full" lang="zh-Hant">下一題</span></button></div></div>
+<div class="pair"><div><b>Push</b> <span class="zh">推式</span><span class="zh-full" lang="zh-Hant">推式</span><p>The maker sells to wholesalers and retailers, who then sell to the buyer. The product is pushed into the trade.<span class="zh-full" lang="zh-Hant">製造商把貨賣給批發商和零售商，再由他們賣給消費者。產品是被「推」進通路的。</span></p></div><div><b>Pull</b> <span class="zh">拉式</span><span class="zh-full" lang="zh-Hant">拉式</span><p>Buyers know what they want and ask for it, so the retailer has to get it from the maker. <b>Advertising mainly creates pull.</b><span class="zh-full" lang="zh-Hant">消費者知道自己要什麼並指名購買，零售商只好向製造商進貨。<b>廣告主要是在創造拉力。</b></span></p></div></div>
+<div class="reading-block reading-why"><p class="reading-label">How it works · ads and profit<span class="zh-full" lang="zh-Hant">為什麼｜廣告和利潤</span></p><p>Advertising communicates the value of the brand and is the best way to build a positioning. It supports profit in three ways: it builds brand value, it helps economies of scale through more volume, and it raises <b>price inelasticity</b> <span class="zh">價格不敏感</span>: people "don't care about price, just the brand". It also links to retailer power: a brand that shoppers ask for is hard to delist.<span class="zh-full" lang="zh-Hant">廣告傳達品牌價值，是建立定位最好的方法。它從三方面支撐利潤：建立品牌價值、靠更大銷量帶來規模經濟，以及提高<b>價格不敏感度</b>：大家「不在乎價格，只在乎品牌」。它也和零售商權力有關：消費者會指名的品牌，零售商很難把它下架。</span></p></div>
+<p class="hint"><b>中文邏輯</b><span>很多人以為廣告一定要說服、要有 USP。老師的立場是：不一定。大品牌的廣告多半只是提醒你它還在，讓它留在你的考慮名單裡。</span></p>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Coca-Cola runs ads every year even though everyone already knows the brand. Using the two views of advertising, explain what those ads are for.<span class="zh-full" lang="zh-Hant">Coca-Cola 每年都打廣告，但大家早就認識這個品牌。用廣告的兩種看法，說明這些廣告的目的是什麼。</span></p></aside>
+
+<h2 id="build">2. What an ad is made of<span class="zh-full" lang="zh-Hant">2. 一支廣告由什麼組成</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>Every ad has four parts. The test that matters most is the last one: <b>if the brand is not remembered, the ad is useless</b>, however funny or beautiful it was.<span class="zh-full" lang="zh-Hant">每支廣告都有四個部分。最重要的檢驗是最後一項：<b>如果品牌沒被記住，這支廣告就沒有用</b>，不管它多好笑、多好看。</span></p></div>
+<div class="four"><div><b>Communication</b> <span class="zh">說什麼</span><span class="zh-full" lang="zh-Hant">傳達內容</span><p>What is said: the creative idea. The messages shared, in words, without words, or both.<span class="zh-full" lang="zh-Hant">說了什麼：也就是創意概念。用文字、非文字或兩者一起傳達的訊息。</span></p></div><div><b>Execution</b> <span class="zh">怎麼說</span><span class="zh-full" lang="zh-Hant">執行手法</span><p>How it is said: whatever is going on in the ad.<span class="zh-full" lang="zh-Hant">怎麼說：廣告裡發生的一切。</span></p></div><div><b>Presenter</b><span class="zh-full" lang="zh-Hant">代言人</span><p>Who is saying it: an expert, a celebrity, an average user, a talking animal.<span class="zh-full" lang="zh-Hant">誰在說：專家、名人、一般使用者，或會說話的動物。</span></p></div><div><b>Branding</b><span class="zh-full" lang="zh-Hant">品牌記憶</span><p>Was the brand remembered? If not, the money is wasted.<span class="zh-full" lang="zh-Hant">有沒有記住品牌？沒有的話，錢就白花了。</span></p></div></div>
+<div class="flow"><span>Attention<span class="zh-full" lang="zh-Hant">注意</span></span><i>→</i><span>Interest<span class="zh-full" lang="zh-Hant">興趣</span></span><i>→</i><span>Desire<span class="zh-full" lang="zh-Hant">慾望</span></span><i>→</i><span>Action<span class="zh-full" lang="zh-Hant">行動</span></span></div>
+<p class="note-small"><b>AIDA</b> is one way to build a message. It is only part of the job: if people cannot find the brand, they cannot try it, and if they do not try it, they cannot become loyal.<span class="zh-full" lang="zh-Hant"><b>AIDA</b> 是設計訊息的一種方法，但只是工作的一部分：找不到品牌就無法試用，沒試用就不會變成忠誠顧客。</span></p>
+<div class="reading-block reading-why"><p class="reading-label">How it works · breaking through clutter<span class="zh-full" lang="zh-Hant">為什麼｜突破廣告雜訊</span></p><p>There is too much advertising, so people click away, change channels and skip. To break through the <b>clutter</b> <span class="zh">廣告雜訊</span>, an ad should be meaningful, distinctive and, maybe, believable. That question mark matters. A Chupa Chups print ad shows a trail of ants dragging a lollipop away. Nobody believes it literally, yet everyone gets the point: it is so sweet even ants want it. The scene can be fantasy; the claim underneath should still be true.<span class="zh-full" lang="zh-Hant">廣告太多了，所以大家會點掉、轉台、跳過。要突破<b>廣告雜訊</b>，廣告要有意義、有辨識度，<b>或許</b>還要可信。那個問號很重要。Chupa Chups 有一則平面廣告，一列螞蟻拖走一支棒棒糖。沒人會照字面相信，但大家都懂它的意思：甜到連螞蟻都想要。畫面可以是幻想，但背後的主張仍要是真的。</span></p></div>
+<div class="reading-block reading-example"><p class="reading-label">Example · same category, different execution<span class="zh-full" lang="zh-Hant">例子｜同一品類，不同手法</span></p><p>Two shampoo ads: a polished Thai ad for Pantene Gold Perfection that follows a woman through her day, and a comic ad where office men flip long, perfect hair. Both try to break through. Creativity buys attention, but it has to serve the brand.<span class="zh-full" lang="zh-Hant">兩支洗髮精廣告：一支是泰國 Pantene Gold Perfection 的精緻廣告，跟著一位女性走過一天；另一支是搞笑廣告，辦公室裡的男人甩著一頭完美長髮。兩支都想突破雜訊。創意能換到注意力，但它要為品牌服務。</span></p></div>
+
+<h2 id="appeals">3. Appeals and the motive that matters<span class="zh-full" lang="zh-Hant">3. 訴求方式與真正有用的動機</span></h2>
+<div class="tbl"><table><thead><tr><th scope="col">Appeal<span class="zh-full" lang="zh-Hant">訴求</span></th><th scope="col">How it works<span class="zh-full" lang="zh-Hant">怎麼運作</span></th><th scope="col">Carried best by<span class="zh-full" lang="zh-Hant">最適合的表現方式</span></th><th scope="col">Trade-off<span class="zh-full" lang="zh-Hant">取捨</span></th></tr></thead><tbody>
+<tr><td><b>Rational</b> <span class="zh">理性</span><span class="zh-full" lang="zh-Hant">理性訴求</span></td><td>Logic and product benefits: quality, economy, value, performance<span class="zh-full" lang="zh-Hant">邏輯與產品好處：品質、省錢、價值、效能</span></td><td>Words (copy)<span class="zh-full" lang="zh-Hant">文字（文案）</span></td><td>Easy for rivals to copy or refute<span class="zh-full" lang="zh-Hant">對手容易模仿或反駁</span></td></tr>
+<tr><td><b>Emotional</b> <span class="zh">感性</span><span class="zh-full" lang="zh-Hant">感性訴求</span></td><td>Feelings: fear, guilt, love, humor, pride, joy<span class="zh-full" lang="zh-Hant">情緒：恐懼、罪惡感、愛、幽默、驕傲、喜悅</span></td><td>Visuals and image<span class="zh-full" lang="zh-Hant">畫面與形象</span></td><td>Much harder to copy, but does the feeling link to the brand?<span class="zh-full" lang="zh-Hant">很難模仿，但情緒有沒有連到品牌？</span></td></tr>
+<tr><td><b>Moral</b> <span class="zh">道德</span><span class="zh-full" lang="zh-Hant">道德訴求</span></td><td>Right and wrong: social causes, human rights<span class="zh-full" lang="zh-Hant">對與錯：社會議題、人權</span></td><td>Cause messages<span class="zh-full" lang="zh-Hant">公益訊息</span></td><td>Must feel sincere<span class="zh-full" lang="zh-Hant">必須讓人覺得真誠</span></td></tr>
+</tbody></table></div>
+<p class="note-small">Common styles: slice of life, lifestyle, fantasy, mood or image, musical, personality symbol, technical expertise, scientific evidence, testimonial, humor, anxiety, fear, sex appeal, benefit, reason why, comparison, info only, average user, advertorial, infomercial. Comparative advertising is often used by a small brand against a leader; class material notes it is <b>illegal in Thailand</b>.<span class="zh-full" lang="zh-Hant">常見手法：生活片段、生活風格、幻想、氛圍形象、音樂、代表人物、專業技術、科學證據、見證、幽默、焦慮、恐懼、性感、利益、理由說明、比較、純資訊、一般使用者、置入式報導、資訊型廣告。比較式廣告常被小品牌用來挑戰領導品牌；課堂資料指出這在<b>泰國是違法的</b>。</span></p>
+<div class="reading-block reading-key"><p class="reading-label">Key idea · find the motive that matters<span class="zh-full" lang="zh-Hant">重點｜找到真正有用的動機</span></p><p>The lecturer calls this the fun part of marketing: understand people's motives, wants and needs, use research to find which one carries the most weight, then build the ad, maybe even the brand, around it.<span class="zh-full" lang="zh-Hant">老師說這是行銷最好玩的部分：了解人的動機、慾望和需求，用研究找出哪一個最有份量，再圍繞它設計廣告，甚至設計品牌。</span></p></div>
+<div class="pair"><div><b>Fear message to teens</b><span class="zh-full" lang="zh-Hant">對青少年用恐懼訴求</span><p>"Smoking may hurt your lungs and heart decades from now." People avoid fear ads, and teenagers feel young and strong, and their friends smoke. Their reaction: "So what?"<span class="zh-full" lang="zh-Hant">「抽菸幾十年後可能傷害你的肺和心臟。」大家會避開恐懼廣告，而青少年覺得自己年輕又強壯，朋友也在抽。他們的反應是：「那又怎樣？」</span></p></div><div><b>Looks and dating</b><span class="zh-full" lang="zh-Hant">外表與約會</span><p>A UK or Irish ad warned that smoking leaves teeth "a bit minging": stained teeth and fingers, early wrinkles, smelly hair, trouble getting a date. "This is much more important to me as a young person."<span class="zh-full" lang="zh-Hant">一則英國或愛爾蘭的廣告警告抽菸會讓牙齒「有點噁心」：牙齒和手指變黃、提早長皺紋、頭髮有臭味、約不到人。「對年輕人來說，這重要多了。」</span></p></div></div>
+<div class="tbl example-table"><table><thead><tr><th scope="col">Class example<span class="zh-full" lang="zh-Hant">課堂例子</span></th><th scope="col">The motive it uses<span class="zh-full" lang="zh-Hant">用了哪個動機</span></th></tr></thead><tbody>
+<tr><td>A mouthwash ad with a doctor's stethoscope<span class="zh-full" lang="zh-Hant">一則有醫生聽診器的漱口水廣告</span></td><td>A <b>new benefit</b>: oral health can affect overall health, "do it for your mouth, do it for life". The lecturer, not a big mouthwash user, said he might start. Finding a new benefit is rare.<span class="zh-full" lang="zh-Hant"><b>新的好處</b>：口腔健康會影響整體健康，「為你的嘴，也為你的生命」。不太用漱口水的老師說他可能會開始用。找到新好處是很少見的。</span></td></tr>
+<tr><td>A grooming line for bald men<span class="zh-full" lang="zh-Hant">給光頭男性的保養系列</span></td><td>A narrow group's real needs: head shaving, a "bald guy's wash", head wipes, sunscreen for the highest point of your body. Celebrities like The Rock make bald look good. <b>Niche marketing</b>.<span class="zh-full" lang="zh-Hant">一小群人的真實需求：剃頭、「光頭專用洗劑」、頭部濕紙巾、給全身最高點用的防曬。The Rock 這類名人讓光頭看起來很帥。這是<b>利基行銷</b>。</span></td></tr>
+</tbody></table></div>
+<p class="hint"><b>容易混淆</b><span>Fear appeal 不是不能用，而是對「不怕」的人沒效。重點是找對這群人真正在乎的動機：青少年在乎外表和約會，不在乎幾十年後的肺。</span></p>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>A campaign wants university students to stop drinking sugary bubble tea every day. Health warnings have not worked. Suggest a motive that matters more to them and one ad idea.<span class="zh-full" lang="zh-Hant">有個活動想讓大學生不要每天喝含糖珍奶。健康警告沒效。提出一個對他們更重要的動機，以及一個廣告點子。</span></p></aside>
+
+<h2 id="presenter">4. Who says it, and where<span class="zh-full" lang="zh-Hant">4. 誰來說，在哪裡說</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>The presenter and the channel both rub off on the brand. A race car driver talking about tires is seen as an expert. A little kid in the back seat is fine, but a kid shown <b>driving</b> the car usually gets the ad banned. And a luxury brand on the back of a bus stops looking like luxury.<span class="zh-full" lang="zh-Hant">代言人和媒體都會影響品牌形象。賽車手談輪胎，大家會覺得他是專家。小孩坐在後座沒問題，但讓小孩<b>開車</b>的廣告通常會被禁播。精品品牌如果出現在公車車尾，就不再像精品了。</span></p></div>
+<div class="pair"><div><b>Beautiful people</b><span class="zh-full" lang="zh-Hant">俊男美女</span><p>Most ads use very attractive people; the lecturer jokingly calls them "BPs". It is simply more fun to watch them.<span class="zh-full" lang="zh-Hant">大多數廣告用很好看的人，老師開玩笑稱他們「BPs」（beautiful people）。看他們就是比較有趣。</span></p></div><div><b>Average user</b><span class="zh-full" lang="zh-Hant">一般使用者</span><p>Someone viewers relate to: "the real world's not like that." Similarity builds liking and trust; we are more influenced by people like us.<span class="zh-full" lang="zh-Hant">讓觀眾有共鳴的人：「真實世界不是那樣的。」相似感會帶來好感和信任；我們更容易被和自己相像的人影響。</span></p></div></div>
+<div class="tbl"><table><thead><tr><th scope="col">Celebrities: what you get<span class="zh-full" lang="zh-Hant">名人代言：好處</span></th><th scope="col">Celebrities: what you risk<span class="zh-full" lang="zh-Hant">名人代言：風險</span></th></tr></thead><tbody>
+<tr><td><b>Stopping power</b>: you stop and look<span class="zh-full" lang="zh-Hant"><b>吸睛力</b>：你會停下來看</span></td><td>Extremely expensive<span class="zh-full" lang="zh-Hant">非常貴</span></td></tr>
+<tr><td>Aspiration: people want to be like them<span class="zh-full" lang="zh-Hant">嚮往感：大家想變成他們</span></td><td>Scandal in their private or public life rubs off on you<span class="zh-full" lang="zh-Hant">他們私生活或公眾形象出事，會連累你</span></td></tr>
+<tr><td>Credibility and expertise when the fit is right<span class="zh-full" lang="zh-Hant">配得好時，帶來可信度和專業感</span></td><td>They are a brand themselves and can <b>overpower</b> yours<span class="zh-full" lang="zh-Hant">他們本身就是品牌，可能<b>蓋過</b>你的品牌</span></td></tr>
+<tr><td>Very popular in many Asian markets<span class="zh-full" lang="zh-Hant">在許多亞洲市場很受歡迎</span></td><td>They endorse several brands, and people doubt they really use them<span class="zh-full" lang="zh-Hant">他們同時代言好幾個品牌，大家也懷疑他們是不是真的在用</span></td></tr>
+</tbody></table></div>
+<div class="tbl example-table"><table><thead><tr><th scope="col">Class example<span class="zh-full" lang="zh-Hant">課堂例子</span></th><th scope="col">Lesson<span class="zh-full" lang="zh-Hant">啟示</span></th></tr></thead><tbody>
+<tr><td>Omega long boasted it was the first watch on the moon. The lecturer: "I don't plan to go to the moon." It switched to celebrities, "James Bond's choice", and a colleague in Switzerland said sales really rose.<span class="zh-full" lang="zh-Hant">Omega 長年強調自己是第一支登月的錶。老師說：「我又不打算去月球。」它改用名人，「James Bond 的選擇」，一位在瑞士任教的同事說銷售真的上升了。</span></td><td>Aspiration beat a feature few buyers need<span class="zh-full" lang="zh-Hant">嚮往感勝過一個很少人需要的功能</span></td></tr>
+<tr><td>Nespresso hired George Clooney to make its coffee premium, but Clooney also advertises Omega and others. See him in an Omega ad and you may think of Nespresso.<span class="zh-full" lang="zh-Hant">Nespresso 請 George Clooney 讓咖啡變高級，但 Clooney 也代言 Omega 等品牌。在 Omega 廣告看到他，你可能想到的是 Nespresso。</span></td><td>The <b>vampire effect</b> <span class="zh">吸血鬼效應</span>: the star is remembered, not the brand<span class="zh-full" lang="zh-Hant"><b>吸血鬼效應</b>：大家記得明星，記不得品牌</span></td></tr>
+<tr><td>Roger Federer endorses Lindt, Wilson rackets and Rolex. Wilson is the racket he uses; Rolex is Swiss like him and calls itself "a crown for every achievement".<span class="zh-full" lang="zh-Hant">Roger Federer 代言 Lindt、Wilson 球拍和 Rolex。Wilson 是他真的在用的球拍；Rolex 和他一樣來自瑞士，而且自稱「每個成就的皇冠」。</span></td><td>Good matches, though even good matches carry some danger<span class="zh-full" lang="zh-Hant">配得很好，但就算配得好也有風險</span></td></tr>
+<tr><td>Why watch ads show 10:10: a watch company told the lecturer it frames the face and the brand on most symmetrical dials.<span class="zh-full" lang="zh-Hant">為什麼手錶廣告總是 10 點 10 分：一家錶商告訴老師，在大多數對稱錶盤上，這樣能框住錶面和品牌。</span></td><td>Small execution details serve branding<span class="zh-full" lang="zh-Hant">執行上的小細節也在為品牌服務</span></td></tr>
+</tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Where the ad runs<span class="zh-full" lang="zh-Hant">廣告放在哪裡</span></th><th scope="col">What you see there<span class="zh-full" lang="zh-Hant">你會看到什麼</span></th><th scope="col">Point<span class="zh-full" lang="zh-Hant">重點</span></th></tr></thead><tbody>
+<tr><td>TV for young children<span class="zh-full" lang="zh-Hant">兒童節目</span></td><td>Snacks, candy, toys<span class="zh-full" lang="zh-Hant">零食、糖果、玩具</span></td><td>Match the audience<span class="zh-full" lang="zh-Hant">配合觀眾</span></td></tr>
+<tr><td>Muay Thai broadcasts<span class="zh-full" lang="zh-Hant">泰拳轉播</span></td><td>Motorcycles, motor oil, muscle ointment, stomach medicine<span class="zh-full" lang="zh-Hant">機車、機油、肌肉痠痛藥膏、胃藥</span></td><td>Aimed largely at laborers<span class="zh-full" lang="zh-Hant">主要針對勞工族群</span></td></tr>
+<tr><td>Vogue or Cosmopolitan vs a working-class Thai magazine<span class="zh-full" lang="zh-Hant">Vogue、Cosmopolitan 對比泰國勞工階層雜誌</span></td><td>Very different ads<span class="zh-full" lang="zh-Hant">廣告完全不同</span></td><td>The medium signals the target<span class="zh-full" lang="zh-Hant">媒體本身透露目標客群</span></td></tr>
+<tr><td>A bus or tuk-tuk for Louis Vuitton or Mercedes<span class="zh-full" lang="zh-Hant">Louis Vuitton 或 Mercedes 上公車、嘟嘟車</span></td><td>Unlikely<span class="zh-full" lang="zh-Hant">不太可能</span></td><td>Where you advertise is part of your image<span class="zh-full" lang="zh-Hant">廣告放在哪，就是品牌形象的一部分</span></td></tr>
+<tr><td>Cindy Crawford for Harmony soap<span class="zh-full" lang="zh-Hant">Cindy Crawford 代言 Harmony 香皂</span></td><td>A mismatch with a low-end soap<span class="zh-full" lang="zh-Hant">和低價香皂不搭</span></td><td>Personality carries over<span class="zh-full" lang="zh-Hant">人物個性會轉移到品牌</span></td></tr>
+</tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>代言人要「配」：專業配專業（賽車手配輪胎），形象配形象（Federer 配 Rolex）。名人能讓人停下來看，但很貴、可能出事、可能搶走品牌光芒，還可能同時代言別家，造成吸血鬼效應。</span></p>
+
+<h2 id="budget">5. How much to spend<span class="zh-full" lang="zh-Hant">5. 要花多少錢</span></h2>
+<div class="tbl"><table><thead><tr><th scope="col">Budget method<span class="zh-full" lang="zh-Hant">預算方法</span></th><th scope="col">How it works<span class="zh-full" lang="zh-Hant">怎麼運作</span></th><th scope="col">The lecturer's view<span class="zh-full" lang="zh-Hant">老師的看法</span></th></tr></thead><tbody>
+<tr><td><b>Affordable</b><span class="zh-full" lang="zh-Hant">量力而為法</span></td><td>Spend what you can<span class="zh-full" lang="zh-Hant">有多少花多少</span></td><td>Typical of small firms; "that's not great"<span class="zh-full" lang="zh-Hant">小公司常用；「不太好」</span></td></tr>
+<tr><td><b>Percentage of sales</b><span class="zh-full" lang="zh-Hant">銷售百分比法</span></td><td>A fixed share of sales<span class="zh-full" lang="zh-Hant">固定比例的銷售額</span></td><td>"Okay", but cutting ads because sales fall is "not a very wise decision"<span class="zh-full" lang="zh-Hant">「還可以」，但因為業績下滑就砍廣告，「不是很明智」</span></td></tr>
+<tr><td><b>Competitive parity</b><span class="zh-full" lang="zh-Hant">競爭對等法</span></td><td>Match rivals' spending, measured by <b>share of voice</b> <span class="zh">聲量占比</span><span class="zh-full" lang="zh-Hant">跟對手花一樣多，用<b>聲量占比</b>衡量</span></td><td>"Me too", "a shouting match". It does matter: a big spender can look bigger than it is<span class="zh-full" lang="zh-Hant">「跟風」、「大聲比賽」。但確實有影響：花很多的品牌看起來會比實際更大</span></td></tr>
+<tr><td><b>Objective and task</b><span class="zh-full" lang="zh-Hant">目標任務法</span></td><td>Work out what the objectives need<span class="zh-full" lang="zh-Hant">算出達成目標需要多少</span></td><td>"Arguably the best", but the boss may say "put it in the budget for next time"<span class="zh-full" lang="zh-Hant">「可以說是最好的」，但老闆可能會說「明年再編進預算」</span></td></tr>
+</tbody></table></div>
+<div class="study-widget" data-mk="choice-quiz" data-set="budget"><p class="mw-label">Practice · Which budget method?<span class="zh-full" lang="zh-Hant">練習｜哪一種預算方法？</span></p><p aria-live="polite" class="quiz-item qz-item"></p><div aria-label="Budget method" class="m-choices" role="group"></div><div aria-live="polite" class="m-feedback"></div><div class="qz-nav"><span class="m-progress"></span><button class="m-action quiz-next" type="button">Next item<span class="zh-full" lang="zh-Hant">下一題</span></button></div></div>
+<div class="reading-block reading-why"><p class="reading-label">How it works · do not go quiet in hard times<span class="zh-full" lang="zh-Hant">為什麼｜景氣差時不要安靜</span></p><p>When money is short, firms cut advertising and market research first. The lecturer calls that unwise. During the pandemic, consumer behavior was changing, so it was the worst time to stop researching. In a recession, "if everybody else is disappearing, your voice becomes all the stronger", and brands that kept advertising tend to perform better when the economy comes back.<span class="zh-full" lang="zh-Hant">錢不夠時，公司最先砍的是廣告和市場研究。老師認為這不明智。疫情期間消費行為在變，正是最不該停止研究的時候。經濟衰退時，「如果別人都消失了，你的聲音就更響亮」，而持續打廣告的品牌，在景氣回來時表現通常比較好。</span></p></div>
+<div class="study-widget" data-mk="cpm"><p class="mw-label">Interactive · Cost per thousand (CPM)<span class="zh-full" lang="zh-Hant">互動｜每千人成本（CPM）</span></p><h4>Cheap per person, or cheap in total?<span class="zh-full" lang="zh-Hant">每人很便宜，還是總額很便宜？</span></h4><p class="sub">CPM = media cost ÷ (people reached ÷ 1,000). Start with a TV campaign and a direct-mail drop.<span class="zh-full" lang="zh-Hant">CPM ＝ 媒體成本 ÷（觸及人數 ÷ 1,000）。先比較電視廣告和直效郵寄。</span></p><div aria-label="Presets" class="buttonrow" role="group"><button aria-pressed="true" data-preset="0" type="button">TV campaign<span class="zh-full" lang="zh-Hant">電視廣告</span></button><button aria-pressed="false" data-preset="1" type="button">Direct mail<span class="zh-full" lang="zh-Hant">直效郵寄</span></button></div><div class="s5-grid"><div class="field"><label for="cpmCost">Total cost (baht)<span class="zh-full" lang="zh-Hant">總成本（泰銖）</span></label><input id="cpmCost" min="0" step="1000" type="number" value="60000000"/></div><div class="field"><label for="cpmReach">People reached<span class="zh-full" lang="zh-Hant">觸及人數</span></label><input id="cpmReach" min="1" step="1000" type="number" value="20000000"/></div></div><div class="kpi"><div>CPM (baht per 1,000 people)<span class="zh-full" lang="zh-Hant">CPM（每千人泰銖）</span><b data-out="cpm">3,000</b></div><div>Cost per person (baht)<span class="zh-full" lang="zh-Hant">每人成本（泰銖）</span><b data-out="per">3.00</b></div><div>Total budget (baht)<span class="zh-full" lang="zh-Hant">總預算（泰銖）</span><b data-out="total">60,000,000</b></div></div><p class="s5-muted" data-out="note"></p></div>
+<p class="note-small">The lecturer's rough TV example: about 10 million baht to make the ad, 10 million for the celebrity and 100 million or more for six months of airtime. CPM says "divide by how many people see it". Accounting still says it is very expensive. Direct mail is the opposite: a low total cost, but it reaches only you and your family.<span class="zh-full" lang="zh-Hant">老師的電視粗估：拍廣告約 1,000 萬泰銖、名人 1,000 萬、半年播出費 1 億以上。CPM 的說法是「除以看到的人數」，但會計部門還是會說很貴。直效郵寄剛好相反：總額低，但只觸及你和你的家人。</span></p>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Your boss wants to cut the ad budget because sales fell 10% this quarter. Using the budget methods, explain what you would argue and why.<span class="zh-full" lang="zh-Hant">老闆因為這季銷售掉了 10% 想砍廣告預算。用預算方法說明你會怎麼主張，以及原因。</span></p></aside>
+
+<h2 id="objectives">6. Objectives in a world that skips ads<span class="zh-full" lang="zh-Hant">6. 在大家都跳過廣告的世界裡設定目標</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>TV is "in your face" and one-way: you did not choose it, so you avoid it. Online, people choose to watch. That is why brands now make longer, entertaining ads and hope people share them. A Five Star chicken ad ran 4 minutes 47 seconds; the lecturer found it "very moving", and it could never run on TV.<span class="zh-full" lang="zh-Hant">電視是「硬塞給你」又單向的：不是你選的，所以你會避開。網路上，大家是自己選擇要看的。所以品牌現在會做更長、更有娛樂性的廣告，希望大家分享。Five Star 雞肉有一支廣告長 4 分 47 秒，老師覺得「非常感人」，這種長度在電視上根本不可能播。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Situation<span class="zh-full" lang="zh-Hant">情況</span></th><th scope="col">Ad objective<span class="zh-full" lang="zh-Hant">廣告目標</span></th><th scope="col">Example<span class="zh-full" lang="zh-Hant">例子</span></th></tr></thead><tbody>
+<tr><td>Big, established brand<span class="zh-full" lang="zh-Hant">大型老品牌</span></td><td><b>Remind</b> and stay in the consideration set<span class="zh-full" lang="zh-Hant"><b>提醒</b>，留在考慮名單裡</span></td><td>Coca-Cola, Pepsi<span class="zh-full" lang="zh-Hant">Coca-Cola、Pepsi</span></td></tr>
+<tr><td>New brand<span class="zh-full" lang="zh-Hant">新品牌</span></td><td>Move people through the funnel: awareness, interest, trial, repeat purchase<span class="zh-full" lang="zh-Hant">帶顧客走過漏斗：知名度、興趣、試用、回購</span></td><td>AIDA<span class="zh-full" lang="zh-Hant">AIDA</span></td></tr>
+<tr><td>Brand moving into a new space<span class="zh-full" lang="zh-Hant">品牌進入新領域</span></td><td><b>Position</b> the brand<span class="zh-full" lang="zh-Hant">建立品牌<b>定位</b></span></td><td>A mock earbud brand placed on a map of attributes vs convenience next to Apple, Beats, Samsung and Xiaomi<span class="zh-full" lang="zh-Hant">一個虛擬耳機品牌，放在「功能 × 便利性」定位圖上，旁邊是 Apple、Beats、Samsung 和 Xiaomi</span></td></tr>
+<tr><td>Persuasive product ad<span class="zh-full" lang="zh-Hant">說服型產品廣告</span></td><td>A classic reason to believe<span class="zh-full" lang="zh-Hant">經典的可信理由</span></td><td>Toothpaste with "cleaning crystals" for fresh breath<span class="zh-full" lang="zh-Hant">含「潔淨晶體」讓口氣清新的牙膏</span></td></tr>
+<tr><td>Digital campaign<span class="zh-full" lang="zh-Hant">數位活動</span></td><td><b>Engage</b>: click, sign up, share<span class="zh-full" lang="zh-Hant"><b>互動</b>：點擊、註冊、分享</span></td><td>Viral ads, though "difficult to engineer"<span class="zh-full" lang="zh-Hant">病毒式廣告，但「很難刻意製造」</span></td></tr>
+</tbody></table></div>
+<div class="pair"><div><b>New channel, same junk</b><span class="zh-full" lang="zh-Hant">新媒體，舊垃圾</span><p>Junk mail went in the trash. Then junk email, then junk SMS. "It didn't really change the content. I didn't ask for this and I'm not interested."<span class="zh-full" lang="zh-Hant">垃圾信件被丟進垃圾桶，接著是垃圾郵件、垃圾簡訊。「內容其實沒變。我沒要求，也沒興趣。」</span></p></div><div><b>Attention without a next step</b><span class="zh-full" lang="zh-Hant">吸睛但沒有下一步</span><p>Glasses-free 3D TV screens in supermarkets, food courts and elevators: children don't mind, adults don't like them. "It's just a gimmick… it gets your attention, and then what? Nothing."<span class="zh-full" lang="zh-Hant">超市、美食街、電梯裡的裸視 3D 螢幕：小孩不在意，大人不喜歡。「這只是噱頭……吸引了你的注意，然後呢？什麼都沒有。」</span></p></div></div>
+<p class="hint"><b>中文邏輯</b><span>先問目標再做廣告：老品牌提醒、新品牌走漏斗、進新市場要定位、數位要互動。換新媒體不會讓垃圾訊息變有用，吸睛也不等於有效。</span></p>
+
+<h2 id="measure">7. Testing and measuring<span class="zh-full" lang="zh-Hant">7. 測試與衡量</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>You cannot say an ad worked unless you first said what it was supposed to do: <b>objectives first, then measurement</b>. Traditional advertising is "super duper expensive" and yet "really intangible", because many activities run at once. Digital is different: give one campaign its own link, QR code and <b>independent landing page</b> <span class="zh">專屬登陸頁</span>, and you can see exactly what came from that ad.<span class="zh-full" lang="zh-Hant">除非先說清楚廣告要做到什麼，否則無法說它有效：<b>先有目標，才能衡量</b>。傳統廣告「超級貴」又「非常無形」，因為同時有很多活動在跑。數位不一樣：給一個活動專屬的連結、QR code 和<b>獨立登陸頁</b>，你就能清楚看到有多少成果來自這支廣告。</span></p></div>
+<div class="pair"><div><b>Traditional concept test</b><span class="zh-full" lang="zh-Hant">傳統概念測試</span><p>In Thailand, about 200,000–300,000 baht for focus groups or a survey. It tells you <b>why</b> people react as they do.<span class="zh-full" lang="zh-Hant">在泰國，焦點團體或問卷大約 20 到 30 萬泰銖。它能告訴你大家<b>為什麼</b>這樣反應。</span></p></div><div><b>Online test</b><span class="zh-full" lang="zh-Hant">線上測試</span><p>Maybe a couple of thousand baht on Google or Facebook. It tells you <b>which</b> concept people prefer, not why. "Run something today… make your decision by tomorrow."<span class="zh-full" lang="zh-Hant">在 Google 或 Facebook 上可能只要幾千泰銖。它告訴你大家偏好<b>哪一個</b>，但不告訴你原因。「今天上線……明天就能決定。」</span></p></div></div>
+<div class="reading-block reading-example"><p class="reading-label">Example · targeting and KPIs<span class="zh-full" lang="zh-Hant">例子｜精準鎖定與 KPI</span></p><p>Digital lets you narrow the target step by step: all genders, then age 21–60, then office workers and students, each with its own message. Online award judges look at the same thing. At YouTube Works, a competition for YouTube and Google Search campaigns, judges read each entry's goals and KPIs (ROI, market share, exposure, how many people skipped) before watching. A Deadpool 2 campaign won by playing with skipping itself and drove a huge rise in searches.<span class="zh-full" lang="zh-Hant">數位讓你一步步縮小目標：所有性別，接著 21 到 60 歲，再分成上班族和學生，各給不同訊息。線上廣告獎的評審看的也是這些。YouTube Works 是針對 YouTube 和 Google 搜尋活動的競賽，評審在看廣告之前，會先讀每件作品的目標和 KPI（投資報酬率、市占率、曝光量、多少人跳過）。一支 Deadpool 2 的活動就是拿「跳過廣告」本身來玩，結果帶動搜尋量大增而得獎。</span></p></div>
+<p class="note-small">Budget reality: a multinational ad agency would expect a budget of at least 100 million baht before taking you on.<span class="zh-full" lang="zh-Hant">預算現實：跨國廣告代理商至少會期待一億泰銖的預算才會接你的案子。</span></p>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Design a cheap test for two ad ideas for a new café. What would you measure, and what would the test not tell you?<span class="zh-full" lang="zh-Hant">為一家新咖啡店的兩個廣告點子設計一個低成本測試。你會衡量什麼？這個測試有什麼無法告訴你？</span></p></aside>
+
+<h2 id="imc">8. Integrated marketing communications<span class="zh-full" lang="zh-Hant">8. 整合行銷傳播</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p><b>IMC</b> <span class="zh">整合行銷傳播</span> plans every message around one theme, so the pieces reinforce each other: "one plus one plus one equals more than three". You see an expensive, powerful TV ad; later a much cheaper billboard or magazine ad reminds you of it, and your brain puts them back together. Different voices and executions, one shared theme.<span class="zh-full" lang="zh-Hant"><b>IMC</b> 是讓每一則訊息都圍繞同一個主題，彼此互相加強：「一加一加一大於三」。你看到一支昂貴又有力的電視廣告，之後一個便宜很多的看板或雜誌廣告讓你想起它，大腦就把它們拼在一起。聲音和手法不同，主題相同。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Why IMC is hard<span class="zh-full" lang="zh-Hant">為什麼 IMC 很難</span></th><th scope="col">How it plays out<span class="zh-full" lang="zh-Hant">實際狀況</span></th></tr></thead><tbody>
+<tr><td>Everyone must share one theme<span class="zh-full" lang="zh-Hant">每個人都要共用同一主題</span></td><td>It has to be planned before any ad is made, and it is very hard to test<span class="zh-full" lang="zh-Hant">必須在做任何廣告前就規劃好，而且很難測試</span></td></tr>
+<tr><td>Many agencies, nobody in control<span class="zh-full" lang="zh-Hant">很多代理商，沒人掌控</span></td><td>A firm like Unilever may hire one agency for the TV commercial and another for the radio spot, for the same brand<span class="zh-full" lang="zh-Hant">像 Unilever 這樣的公司，同一個品牌可能請一家代理商拍電視廣告、另一家做廣播</span></td></tr>
+<tr><td>The industry flip-flops<span class="zh-full" lang="zh-Hant">業界來回擺盪</span></td><td>Agencies sell one-stop shopping, which helps IMC, but many clients want specialists, so messages fragment again<span class="zh-full" lang="zh-Hant">代理商主打一站式服務，對 IMC 有幫助，但很多客戶想要專家，訊息又被拆散</span></td></tr>
+</tbody></table></div>
+<div class="reading-block reading-why"><p class="reading-label">How it works · what research finds<span class="zh-full" lang="zh-Hant">為什麼｜研究發現</span></p><p>The synergy seems real, <b>except partly on social media</b> like Facebook: many followers already know, like and buy the brand, so repeated exposure adds little. TV reaches everyone, users and non-users, light and heavy users, so it has more room to win people back. The practical conclusion: <b>spread the media budget</b> across digital and traditional media rather than putting it all in one.<span class="zh-full" lang="zh-Hant">綜效看起來是真的，<b>但社群媒體上比較弱</b>，例如 Facebook：很多追蹤者本來就認識、喜歡、也在買這個品牌，重複曝光幫助不大。電視能觸及所有人，包括使用者和非使用者、輕度和重度使用者，所以更有機會把人拉回來。實務結論是：<b>把媒體預算分散</b>到數位和傳統媒體，而不是全押在一種媒體上。</span></p></div>
+<div class="pair"><div><b>IMC</b><span class="zh-full" lang="zh-Hant">整合行銷傳播</span><p>Is every message saying the same thing? A consistent theme, planned strategically before the ads are made.<span class="zh-full" lang="zh-Hant">每則訊息是不是在說同一件事？在做廣告之前就策略性規劃好一致的主題。</span></p></div><div><b>Omnichannel</b> <span class="zh">全通路</span><span class="zh-full" lang="zh-Hant">全通路</span><p>Can people reach us wherever they are? Every device, app and medium, because people use different ones. "Raising the bar to reach people every which way."<span class="zh-full" lang="zh-Hant">大家不論在哪都找得到我們嗎？每種裝置、App 和媒體都要有，因為大家用的不一樣。「把門檻提高到用各種方式接觸人。」</span></p></div></div>
+<div class="tbl example-table"><table><thead><tr><th scope="col">Lay's × KFC flavor, only at 7-Eleven<span class="zh-full" lang="zh-Hant">Lay's × KFC 口味，只在 7-Eleven 賣</span></th><th scope="col">The lecturer's answer<span class="zh-full" lang="zh-Hant">老師的答案</span></th></tr></thead><tbody>
+<tr><td>What do they gain?<span class="zh-full" lang="zh-Hant">能得到什麼？</span></td><td>Reminders, maybe new customers (Lay's fans visit KFC, KFC fans try Lay's), variety seeking, and buzz from people posting about it. 7-Eleven gains an exclusive.<span class="zh-full" lang="zh-Hant">提醒效果，也許還有新顧客（Lay's 粉絲去 KFC，KFC 粉絲試 Lay's）、追求新鮮感，以及大家發文帶來的話題。7-Eleven 則得到獨家商品。</span></td></tr>
+<tr><td>What do they risk?<span class="zh-full" lang="zh-Hant">有什麼風險？</span></td><td>Exclusivity limits distribution; some sales cannibalize Lay's people would have bought anyway; "long term probably not going to survive".<span class="zh-full" lang="zh-Hant">獨家限制了通路；有些銷量只是吃掉原本就會買的 Lay's；「長期大概活不下去」。</span></td></tr>
+<tr><td>What is the objective?<span class="zh-full" lang="zh-Hant">目標是什麼？</span></td><td>Both are big, stable brands, so: stimulate the market, get trial, get people talking. It works like IMC: different ways to reach and remind people that all tie back together.<span class="zh-full" lang="zh-Hant">兩個都是穩定的大品牌，所以目標是：刺激市場、帶來試用、讓大家討論。它的運作很像 IMC：用不同方式接觸並提醒消費者，最後全都連回來。</span></td></tr>
+</tbody></table></div>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Your team runs TV ads, Instagram posts and a mall booth for one snack brand, each made by a different agency. How would you turn this into IMC rather than just omnichannel?<span class="zh-full" lang="zh-Hant">你的團隊幫一個零食品牌做電視廣告、Instagram 貼文和商場攤位，每項都由不同代理商負責。你要怎麼讓它變成 IMC，而不只是全通路？</span></p></aside>
+
+<h2 id="pr">9. Publicity and public relations<span class="zh-full" lang="zh-Hant">9. 公共報導與公共關係</span></h2>
+<div class="pair"><div><b>Advertising</b><span class="zh-full" lang="zh-Hant">廣告</span><p>Paid for, so not neutral: "buy my brand because it's the best. Is that true? Probably not." You control it, but people trust it less.<span class="zh-full" lang="zh-Hant">付了錢，所以不中立：「買我的品牌，因為它最好。是真的嗎？大概不是。」你能控制它，但大家比較不信。</span></p></div><div><b>Publicity</b> <span class="zh">公共報導</span><span class="zh-full" lang="zh-Hant">公共報導</span><p>Not paid for directly: someone else talks about you on TV, in the news or online. <b>More credible, but hard to control</b>, and it still has indirect costs such as production and contact.<span class="zh-full" lang="zh-Hant">不是直接付錢買的：別人在電視、新聞或網路上談論你。<b>比較可信，但很難控制</b>，而且仍有製作、聯繫等間接成本。</span></p></div></div>
+<div class="reading-block reading-example"><p class="reading-label">Example · publicity at its best<span class="zh-full" lang="zh-Hant">例子｜最理想的公共報導</span></p><p>When BLACKPINK's Lisa said the meatballs at Buri Ram station were her favorite, the vendors' sales reportedly jumped 3,333%. Huge, free and credible, and completely unplanned. The same power works in reverse when the story is bad.<span class="zh-full" lang="zh-Hant">BLACKPINK 的 Lisa 說武里南車站的肉丸是她的最愛之後，據報導攤販的銷售暴增 3,333%。規模巨大、免費、可信，而且完全不是計畫來的。同樣的力量，在壞消息時也會反過來傷害你。</span></p></div>
+<div class="reading-block reading-key"><p class="reading-label">Key idea · what PR is<span class="zh-full" lang="zh-Hant">重點｜什麼是公關</span></p><p>The simple definition: <b>public relations is the use of information to influence public opinion</b>. The "public" can be anyone: customers, stockholders, suppliers, employees, government, educators, consumer groups, local communities, or citizens in general. The most common use is spreading company news, such as a new phone launch; PR is also used to build image, show charity and community work, keep employees informed, and control damage when something goes wrong.<span class="zh-full" lang="zh-Hant">簡單定義：<b>公共關係就是用資訊來影響大眾意見</b>。「公眾」可以是任何人：顧客、股東、供應商、員工、政府、教育者、消費者團體、當地社區，或一般民眾。最常見的用途是發布公司消息，例如新手機上市；公關也用來建立形象、展現公益和社區貢獻、讓員工掌握資訊，以及出事時控制損害。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">PR tool<span class="zh-full" lang="zh-Hant">公關工具</span></th><th scope="col">How it works<span class="zh-full" lang="zh-Hant">怎麼運作</span></th><th scope="col">The catch<span class="zh-full" lang="zh-Hant">問題在哪</span></th></tr></thead><tbody>
+<tr><td><b>Press release</b> <span class="zh">新聞稿</span><span class="zh-full" lang="zh-Hant">新聞稿</span></td><td>A prepared statement about new products, events or activities, sent to the media: free publicity if they use it<span class="zh-full" lang="zh-Hant">關於新產品、活動或公司動態的預備聲明，發給媒體：如果他們採用，就是免費曝光</span></td><td>"Basically spam": sent everywhere daily, hoping for a slow news day, and they may use it negatively<span class="zh-full" lang="zh-Hant">「基本上就是垃圾信」：每天到處寄，希望碰到新聞淡日，而且媒體可能用負面角度報導</span></td></tr>
+<tr><td>What counts as news<span class="zh-full" lang="zh-Hant">什麼算新聞</span></td><td>"News" comes from <b>new</b>: new products, charity, innovation, a 10th or 50th anniversary<span class="zh-full" lang="zh-Hant">「news」來自 <b>new</b>：新產品、公益、創新、十週年或五十週年</span></td><td>Coverage in a big magazine can crash your website with traffic, but does it stick?<span class="zh-full" lang="zh-Hant">大雜誌的報導可能讓網站流量爆到當機，但效果持久嗎？</span></td></tr>
+<tr><td><b>Feature story</b><span class="zh-full" lang="zh-Hant">專題報導</span></td><td>If you cannot write about yourself, invite journalists and let them write it<span class="zh-full" lang="zh-Hant">既然不能自己寫自己，就邀記者來，讓他們寫</span></td><td>Needs something truly newsworthy<span class="zh-full" lang="zh-Hant">需要真正有新聞價值的東西</span></td></tr>
+<tr><td><b>Company newsletter</b><span class="zh-full" lang="zh-Hant">公司通訊</span></td><td>Updates and good news<span class="zh-full" lang="zh-Hant">近況和好消息</span></td><td>Aimed mostly at employees and their families<span class="zh-full" lang="zh-Hant">主要對象是員工和他們的家人</span></td></tr>
+<tr><td><b>Interviews, press conferences, talk shows</b><span class="zh-full" lang="zh-Hant">訪問、記者會、談話節目</span></td><td>A 25-minute talk-show slot is free; prime-time ads cost maybe 600,000–700,000 baht a minute. PR firms track all this exposure.<span class="zh-full" lang="zh-Hant">25 分鐘的談話節目不用錢；黃金時段廣告每分鐘大約 60 到 70 萬泰銖。公關公司會追蹤這些曝光。</span></td><td>Hard questions; a great CEO may be a terrible speaker (Steve Jobs was both CEO and a strong speaker)<span class="zh-full" lang="zh-Hant">尖銳問題；優秀的執行長可能很不會講話（Steve Jobs 剛好兩者兼具）</span></td></tr>
+<tr><td><b>Sponsored events</b><span class="zh-full" lang="zh-Hant">贊助活動</span></td><td>Community involvement<span class="zh-full" lang="zh-Hant">參與社區</span></td><td>See section 11<span class="zh-full" lang="zh-Hant">見第 11 節</span></td></tr>
+</tbody></table></div>
+<div class="reading-block reading-why"><p class="reading-label">How it works · "oil and water"<span class="zh-full" lang="zh-Hant">為什麼｜「油和水」</span></p><p>The founder of the largest PR firm in Southeast Asia, based in Bangkok, told the lecturer: "Advertising and public relations are like oil and water. They're both liquids, but they really don't mix well." Ad agencies keep adding PR, research, brand strategy and digital. Some clients like one-stop shopping; others want specialists. The lecturer's own concern: it is hard to trust an agency to research ads it made itself.<span class="zh-full" lang="zh-Hant">曼谷一家東南亞最大公關公司的創辦人告訴老師：「廣告和公關就像油和水。兩者都是液體，但真的不太能混在一起。」廣告代理商不斷加入公關、研究、品牌策略和數位服務。有些客戶喜歡一站式，有些想要專家。老師自己的疑慮是：很難相信代理商會客觀研究它自己做的廣告。</span></p></div>
+
+<h2 id="crisis">10. Rumors, crises and bad publicity<span class="zh-full" lang="zh-Hant">10. 謠言、危機與負面報導</span></h2>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>When something bad happens, people do not trust the company itself, as with the BP oil spill. A PR firm's job is to be effective and credible, <b>but it cannot lie</b>: once it is caught lying, it loses all credibility. PR people are nicknamed "spin doctors", which the lecturer thinks is unfair. He compares PR to a <b>lawyer</b>: there when you need it. For predictable risks, it works like <b>insurance or a fire drill</b>.<span class="zh-full" lang="zh-Hant">出事的時候，大家不信任公司本身，例如 BP 漏油事件。公關公司的工作是有效又可信地溝通，<b>但不能說謊</b>：一旦被抓到說謊，所有可信度都會消失。公關人員被戲稱為「spin doctor」（操盤手），老師覺得這不公平。他把公關比作<b>律師</b>：需要的時候就在。面對可預期的風險，它就像<b>保險或消防演習</b>。</span></p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Class case<span class="zh-full" lang="zh-Hant">課堂案例</span></th><th scope="col">What happened<span class="zh-full" lang="zh-Hant">發生什麼事</span></th><th scope="col">Response<span class="zh-full" lang="zh-Hant">應對方式</span></th></tr></thead><tbody>
+<tr><td><b>Colgate in Thailand</b><span class="zh-full" lang="zh-Hant">Colgate 在泰國</span></td><td>A false rumor said the market leader contained pork fat; many Muslim consumers stopped using it<span class="zh-full" lang="zh-Hant">一則假謠言說這個市場領導品牌含有豬油；許多穆斯林消費者停止使用</span></td><td><b>Prove it</b>: its PR firm hired an independent laboratory, showed there was no pork fat, then spent time and effort communicating it<span class="zh-full" lang="zh-Hant"><b>用證據證明</b>：公關公司請獨立實驗室檢驗，證明沒有豬油，再花時間精力把結果傳出去</span></td></tr>
+<tr><td><b>Pepsi</b><span class="zh-full" lang="zh-Hant">Pepsi</span></td><td>A rumor that someone found a syringe inside a can<span class="zh-full" lang="zh-Hant">謠言說有人在罐子裡發現針頭</span></td><td><b>Kill it fast</b>: invited news crews to the factory, "I'll give you a million dollars if you can find a way"<span class="zh-full" lang="zh-Hant"><b>立刻打掉</b>：邀新聞團隊進工廠，「如果你能找到方法把針放進去，我給你一百萬美元」</span></td></tr>
+<tr><td><b>McDonald's</b><span class="zh-full" lang="zh-Hant">McDonald's</span></td><td>Rumors about what its meat was really made of<span class="zh-full" lang="zh-Hant">謠言質疑它的肉到底是什麼做的</span></td><td><b>Ignore it</b>: kept running "I'm lovin' it"<span class="zh-full" lang="zh-Hant"><b>不理會</b>：繼續播「I'm lovin' it」</span></td></tr>
+<tr><td><b>Dumex</b> infant formula<span class="zh-full" lang="zh-Hant">Dumex 嬰兒奶粉</span></td><td>The European-made product was contaminated when machinery leaked oil<span class="zh-full" lang="zh-Hant">歐洲生產的產品因機器漏油而受到污染</span></td><td><b>Recall by batch</b>: "check the pack; if it's this number to this number, bring it in to exchange", or get a refund<span class="zh-full" lang="zh-Hant"><b>依批號回收</b>：「看包裝上的號碼，在這個區間內就拿來換」，不想換也可以退款</span></td></tr>
+<tr><td>Factory neighbors in Thailand and China<span class="zh-full" lang="zh-Hant">泰國和中國工廠的鄰居</span></td><td>Worries about water, air and smells<span class="zh-full" lang="zh-Hant">擔心水、空氣和氣味</span></td><td>Community PR: CSR, roads and bridges, factory visits that educate and reassure<span class="zh-full" lang="zh-Hant">社區公關：企業社會責任、修路造橋、讓居民參觀工廠，說明並讓他們安心</span></td></tr>
+</tbody></table></div>
+<div class="tbl example-table"><table><thead><tr><th scope="col">Bad publicity<span class="zh-full" lang="zh-Hant">負面報導</span></th><th scope="col">Lesson<span class="zh-full" lang="zh-Hant">啟示</span></th></tr></thead><tbody>
+<tr><td>"Xbox addict dies from blood clot": hours of sitting, the same risk as long-haul flights<span class="zh-full" lang="zh-Hant">「Xbox 成癮者死於血栓」：久坐不動，和長途飛行的風險一樣</span></td><td>Not the brand's fault, but the headline hurts anyway<span class="zh-full" lang="zh-Hant">不是品牌的錯，但標題照樣傷人</span></td></tr>
+<tr><td>A brand told Boston Marathon finishers "Congratulations, you survived" a year or two after the bombing<span class="zh-full" lang="zh-Hant">某品牌在爆炸案一兩年後，對波士頓馬拉松完賽者說「恭喜你活下來了」</span></td><td>"Just dumb… careless"<span class="zh-full" lang="zh-Hant">「就是蠢……太粗心」</span></td></tr>
+<tr><td>United Breaks Guitars: United broke a singer's guitar and ignored him, so he made a viral song. Its stock fell about 10%, related or not, against a $5,000 guitar.<span class="zh-full" lang="zh-Hant">United 弄壞歌手的吉他又不理他，他就寫了一首爆紅的歌。股價跌了約 10%，不論是否有關，對照的只是一把 5,000 美元的吉他。</span></td><td>A small service failure, a huge reputational cost<span class="zh-full" lang="zh-Hant">小小的服務失誤，巨大的商譽代價</span></td></tr>
+<tr><td>A United passenger was dragged off a full plane, filmed on phones<span class="zh-full" lang="zh-Hant">一名 United 乘客被拖下客滿的飛機，被手機拍下</span></td><td>Phones turn incidents into news instantly<span class="zh-full" lang="zh-Hant">手機讓事件立刻變成新聞</span></td></tr>
+<tr><td>D&amp;G's controversial ads in China<span class="zh-full" lang="zh-Hant">D&amp;G 在中國的爭議廣告</span></td><td>Trying to be edgy can backfire in a huge market<span class="zh-full" lang="zh-Hant">想要耍個性，可能在巨大市場裡適得其反</span></td></tr>
+</tbody></table></div>
+<div class="pair"><div><b>Proactive PR</b> <span class="zh">主動公關</span><span class="zh-full" lang="zh-Hant">主動公關</span><p>Scan the environment and prepare in advance; it may even reveal opportunities. Works best for predictable scenarios: an airline plans for crashes or hijacks, a factory for accidents and recalls.<span class="zh-full" lang="zh-Hant">掃描環境、事先準備，甚至可能發現機會。最適合可預期的情境：航空公司預先規劃墜機或劫機，工廠預先規劃意外和回收。</span></p></div><div><b>Reactive PR</b> <span class="zh">被動公關</span><span class="zh-full" lang="zh-Hant">被動公關</span><p>React after something happens, usually seen as a problem, driven by outside forces you cannot control. "Wow, not good."<span class="zh-full" lang="zh-Hant">事情發生後才反應，通常被視為問題，由你無法控制的外部因素主導。「哇，不妙。」</span></p></div></div>
+<div class="flow"><span>Crisis: deaths linked to Tylenol<span class="zh-full" lang="zh-Hant">危機：死亡事件都和 Tylenol 有關</span></span><i>→</i><span>Recall from the whole US, test everything<span class="zh-full" lang="zh-Hant">全美回收，全面檢驗</span></span><i>→</i><span>Honest updates: "your safety is the most important thing"<span class="zh-full" lang="zh-Hant">誠實更新：「你的安全最重要」</span></span><i>→</i><span>Caplet plus foil seal, child-proof cap, shrink wrap, box<span class="zh-full" lang="zh-Hant">改成膠囊錠，加上鋁箔封口、兒童安全蓋、收縮膜和紙盒</span></span><i>→</i><span>Off shelves about six months, then market leader again<span class="zh-full" lang="zh-Hant">下架約半年，又重回市場第一</span></span></div>
+<p class="note-small">Someone had injected cyanide into bottles at one store. The lecturer said nine people died; most reports give seven, in Chicago in 1982.<span class="zh-full" lang="zh-Hant">有人在一家店的藥瓶裡注射氰化物。老師說有九人死亡；多數報導是 1982 年芝加哥的七人。</span></p>
+<p class="note-small">People now expect real-time replies. A company that opens a Facebook page but never monitors it will make commenters angry.<span class="zh-full" lang="zh-Hant">現在大家期待即時回覆。開了 Facebook 粉專卻從不管理的公司，會讓留言的人很生氣。</span></p>
+<p class="hint"><b>中文邏輯</b><span>謠言或危機時，公司自己說「不是真的」沒人信，所以要靠第三方（獨立實驗室、媒體、公關公司）。三種反應：澄清（Colgate）、當場打掉（Pepsi）、不理（McDonald's）。不管哪種，都不能說謊。</span></p>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>A false post says your instant noodles contain pork, and Muslim customers are leaving. Which response would you choose, and who would you use as a credible third party?<span class="zh-full" lang="zh-Hant">一則假貼文說你的泡麵含豬肉，穆斯林顧客開始流失。你會選哪種應對方式？會找誰當可信的第三方？</span></p></aside>
+
+<h2 id="events">11. Events, and choosing the mix<span class="zh-full" lang="zh-Hant">11. 活動贊助，以及如何選擇推廣組合</span></h2>
+<div class="flow"><span>TV ads: very expensive, hard to measure<span class="zh-full" lang="zh-Hant">電視廣告：非常貴、難衡量</span></span><i>→</i><span>Sales promotions: tangible, but cut margins and train price focus<span class="zh-full" lang="zh-Hant">促銷：看得到成果，但壓縮利潤、讓消費者只看價格</span></span><i>→</i><span>Event sponsorship: from the Olympics to a mall booth<span class="zh-full" lang="zh-Hant">活動贊助：從奧運到商場攤位</span></span></div>
+<div class="reading-block reading-key"><p class="reading-label">Key idea<span class="zh-full" lang="zh-Hant">重點</span></p><p>Ask three questions: <b>is there a match, is the size right, and what are the KPIs?</b> The lecturer's warning: "Are events any more tangible? Be careful. Don't just run off and chase the trend. Think about the outcomes, the KPIs."<span class="zh-full" lang="zh-Hant">問三個問題：<b>配不配？規模對不對？KPI 是什麼？</b>老師的警告：「活動有比較具體嗎？小心。不要只是跟著潮流跑。想想成果，想想 KPI。」</span></p></div>
+<div class="tbl example-table"><table><thead><tr><th scope="col">Class example<span class="zh-full" lang="zh-Hant">課堂例子</span></th><th scope="col">What it shows<span class="zh-full" lang="zh-Hant">說明什麼</span></th></tr></thead><tbody>
+<tr><td>Rolex and tennis; Red Bull and extreme sports<span class="zh-full" lang="zh-Hant">Rolex 與網球；Red Bull 與極限運動</span></td><td>A natural match<span class="zh-full" lang="zh-Hant">天生相配</span></td></tr>
+<tr><td>Coca-Cola at the Olympics or <i>The Voice</i>; Carlsberg and football<span class="zh-full" lang="zh-Hant">Coca-Cola 贊助奧運或《The Voice》；Carlsberg 與足球</span></td><td>Aimed at spectators, since athletes and singers rarely use these products. Big brands simply keep awareness: "don't forget about us".<span class="zh-full" lang="zh-Hant">針對觀眾，因為運動員和歌手很少用這些產品。大品牌只是維持知名度：「別忘了我們」。</span></td></tr>
+<tr><td>Lenovo, which bought the ThinkPad line from IBM, sponsored the Olympics and ran its systems<span class="zh-full" lang="zh-Hant">買下 IBM ThinkPad 的 Lenovo 贊助奧運並提供系統</span></td><td>Global awareness rose from about 4% to about 10%, and Chinese consumers felt pride in a global Chinese brand<span class="zh-full" lang="zh-Hant">全球知名度從約 4% 升到約 10%，中國消費者也對一個國際化的中國品牌感到驕傲</span></td></tr>
+<tr><td>Tops threw a party for its top customers, with celebrities, lucky draws and staff at every table<span class="zh-full" lang="zh-Hant">Tops 為頂級顧客辦派對，有明星、抽獎，每桌都有員工</span></td><td>Reward the best customers and learn from them, "kind of like informal market research", even forming LINE groups<span class="zh-full" lang="zh-Hant">獎勵最好的顧客並向他們學習，「有點像非正式的市場研究」，甚至組成 LINE 群組</span></td></tr>
+<tr><td>BMW's event at CentralWorld sold more cars than the Motor Show; Mercedes then wanted one too<span class="zh-full" lang="zh-Hant">BMW 在 CentralWorld 的活動賣出的車比車展還多；Mercedes 隨後也想辦</span></td><td>A local event with hands-on experience can outperform a giant one. Malls earn from it: a small space in front of a cinema rented for about 100,000 baht a day.<span class="zh-full" lang="zh-Hant">能親身體驗的在地活動，可能勝過大型活動。商場也能賺錢：電影院前一小塊空間一天可租到約 10 萬泰銖。</span></td></tr>
+<tr><td>A small Thai business sponsoring the Olympics<span class="zh-full" lang="zh-Hant">泰國小店贊助奧運</span></td><td>Overkill: people around the world will not visit your shop; a phone launch in a local mall fits better<span class="zh-full" lang="zh-Hant">殺雞用牛刀：全世界的人不會來你的店；在附近商場辦手機發表會更合適</span></td></tr>
+</tbody></table></div>
+<div class="study-widget" data-mk="choice-quiz" data-set="event"><p class="mw-label">Practice · Judge the sponsorship<span class="zh-full" lang="zh-Hant">練習｜判斷這個贊助</span></p><p aria-live="polite" class="quiz-item qz-item"></p><div aria-label="Sponsorship judgment" class="m-choices" role="group"></div><div aria-live="polite" class="m-feedback"></div><div class="qz-nav"><span class="m-progress"></span><button class="m-action quiz-next" type="button">Next item<span class="zh-full" lang="zh-Hant">下一題</span></button></div></div>
+<div class="tbl"><table><thead><tr><th scope="col">Tool<span class="zh-full" lang="zh-Hant">工具</span></th><th scope="col">Strength<span class="zh-full" lang="zh-Hant">優點</span></th><th scope="col">Weakness<span class="zh-full" lang="zh-Hant">缺點</span></th></tr></thead><tbody>
+<tr><td><b>Advertising</b><span class="zh-full" lang="zh-Hant">廣告</span></td><td>Looks legitimate; huge reach and repetition; eye-catching and entertaining<span class="zh-full" lang="zh-Hant">看起來正式可靠；觸及廣、可重複；吸睛又有娛樂性</span></td><td>Impersonal, expensive, one-way, easy to avoid; less persuasive than a salesperson face to face<span class="zh-full" lang="zh-Hant">不個人化、昂貴、單向、容易避開；不如面對面的業務員有說服力</span></td></tr>
+<tr><td><b>Direct mail</b><span class="zh-full" lang="zh-Hant">直效郵寄</span></td><td>Low total cost<span class="zh-full" lang="zh-Hant">總成本低</span></td><td>Reaches very few people<span class="zh-full" lang="zh-Hant">觸及的人很少</span></td></tr>
+<tr><td><b>PR and publicity</b><span class="zh-full" lang="zh-Hant">公關與公共報導</span></td><td>Very credible; reaches people who avoid ads and salespeople; can dramatize a company or product<span class="zh-full" lang="zh-Hant">非常可信；能接觸避開廣告和業務員的人；能讓公司或產品更有戲劇性</span></td><td>Hard to control; needs advance planning; can be expensive<span class="zh-full" lang="zh-Hant">難以控制；需要事先規劃；也可能很貴</span></td></tr>
+<tr><td><b>Sales promotion</b><span class="zh-full" lang="zh-Hant">促銷</span></td><td>Tangible results<span class="zh-full" lang="zh-Hant">成果看得到</span></td><td>Lower margins; teaches buyers to focus on price<span class="zh-full" lang="zh-Hant">利潤變低；讓消費者只看價格</span></td></tr>
+<tr><td><b>Digital</b><span class="zh-full" lang="zh-Hant">數位</span></td><td>Cheap to test, easy to target and measure<span class="zh-full" lang="zh-Hant">測試便宜，容易鎖定和衡量</span></td><td>Social media may mostly reach existing fans<span class="zh-full" lang="zh-Hant">社群媒體可能主要只觸及既有粉絲</span></td></tr>
+</tbody></table></div>
+<div class="reading-block reading-why"><p class="reading-label">How it works · the whiteboard<span class="zh-full" lang="zh-Hant">為什麼｜白板</span></p><p>All of these effects are temporary. "It's like a whiteboard: somebody's always writing on top of your whiteboard." That is why ads run all the time. When we are not ready to buy, we ignore them; when we are ready, we suddenly pay attention.<span class="zh-full" lang="zh-Hant">這些效果都是暫時的。「就像白板：總有人在你的白板上蓋過去寫。」所以廣告必須一直播。還沒準備要買時，我們會忽略它；準備要買時，突然就會注意到。</span></p></div>
+<aside class="practice-prompt" hidden><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>A local Thai skincare brand is offered two deals: a logo on a national football league or a weekend booth in a Bangkok mall. Choose one and name two KPIs you would track.<span class="zh-full" lang="zh-Hant">一個泰國本地保養品牌有兩個選擇：在全國足球聯賽放 logo，或在曼谷商場擺週末攤位。選一個，並說出你會追蹤的兩個 KPI。</span></p></aside>
+
+<h2 id="traps">12. Do not mix these up<span class="zh-full" lang="zh-Hant">12. 不要混淆</span></h2>
+<div class="tbl"><table><thead><tr><th scope="col">Keep separate<span class="zh-full" lang="zh-Hant">分清楚</span></th><th scope="col">How to tell them apart<span class="zh-full" lang="zh-Hant">怎麼分辨</span></th></tr></thead><tbody>
+<tr><td>Advertisement / campaign<span class="zh-full" lang="zh-Hant">單支廣告／廣告活動</span></td><td>One message versus a coordinated series with a single theme, such as Axe's elevator ads.<span class="zh-full" lang="zh-Hant">一則訊息，相對於有單一主題、彼此協調的一系列廣告，例如 Axe 的電梯廣告。</span></td></tr>
+<tr><td>Communication / execution<span class="zh-full" lang="zh-Hant">傳達內容／執行手法</span></td><td>What the ad says versus whatever is going on in it.<span class="zh-full" lang="zh-Hant">廣告說了什麼，相對於廣告裡發生的一切。</span></td></tr>
+<tr><td>Credibility / attractiveness<span class="zh-full" lang="zh-Hant">可信度／吸引力</span></td><td>Expertise and trust (a race driver on tires) versus similarity and likeability (an average user, a celebrity).<span class="zh-full" lang="zh-Hant">專業與信任（賽車手談輪胎），相對於相似感與好感（一般使用者、名人）。</span></td></tr>
+<tr><td>Share of voice / market share<span class="zh-full" lang="zh-Hant">聲量占比／市占率</span></td><td>Your share of category ad spending versus your share of category sales.<span class="zh-full" lang="zh-Hant">你占品類廣告支出的比例，相對於你占品類銷售的比例。</span></td></tr>
+<tr><td>Low CPM / cheap advertising<span class="zh-full" lang="zh-Hant">低 CPM／便宜的廣告</span></td><td>Cheap per thousand people can still mean a huge total budget.<span class="zh-full" lang="zh-Hant">每千人成本低，總預算仍可能非常龐大。</span></td></tr>
+<tr><td>Getting attention / being effective<span class="zh-full" lang="zh-Hant">吸引注意／真正有效</span></td><td>A gimmick gets noticed; an effective ad moves people toward an objective.<span class="zh-full" lang="zh-Hant">噱頭會被注意到；有效的廣告會推動人朝目標前進。</span></td></tr>
+<tr><td>Public relations / publicity<span class="zh-full" lang="zh-Hant">公共關係／公共報導</span></td><td>PR is the managed effort to shape opinion; publicity is the unpaid coverage it may or may not produce.<span class="zh-full" lang="zh-Hant">公關是有計畫地影響輿論；公共報導是它可能換來、也可能沒換來的免費報導。</span></td></tr>
+</tbody></table></div>
+
+<h2 id="coldcall">13. Cold call practice<span class="zh-full" lang="zh-Hant">13. Cold call 練習</span></h2>
+<div class="qa-tools"><button aria-expanded="false" data-reveal-all="" type="button">Show all answers<span class="zh-full" lang="zh-Hant">顯示全部答案</span></button></div>
+<div class="qa">
+<details><summary>Do ads have to persuade?<span class="zh-full" lang="zh-Hant">廣告一定要說服人嗎？</span></summary><p>Not necessarily. Many ads, like Coca-Cola's, just remind people and keep the brand in the consideration set.<span class="zh-full" lang="zh-Hant">不一定。很多廣告，像 Coca-Cola 的，只是提醒大家，讓品牌留在考慮名單裡。</span></p></details>
+<details><summary>What is the difference between an ad and a campaign?<span class="zh-full" lang="zh-Hant">單支廣告和廣告活動有什麼不同？</span></summary><p>An ad is one message; a campaign is a coordinated series with one theme, such as Axe's elevator ads.<span class="zh-full" lang="zh-Hant">廣告是一則訊息；廣告活動是有單一主題、彼此協調的一系列廣告，例如 Axe 的電梯廣告。</span></p></details>
+<details><summary>What is primary demand advertising?<span class="zh-full" lang="zh-Hant">什麼是品類需求廣告？</span></summary><p>Advertising that grows a whole category rather than one brand, such as "drink milk".<span class="zh-full" lang="zh-Hant">擴大整個品類而不是單一品牌的廣告，例如「多喝牛奶」。</span></p></details>
+<details><summary>Push or pull: which does advertising support?<span class="zh-full" lang="zh-Hant">推式還是拉式：廣告支援哪一種？</span></summary><p>Pull. Consumers ask for the brand, so retailers have to stock it.<span class="zh-full" lang="zh-Hant">拉式。消費者指名要買，零售商只好進貨。</span></p></details>
+<details><summary>Name the four components of an ad.<span class="zh-full" lang="zh-Hant">說出廣告的四個組成。</span></summary><p>Communication, execution, presenter and branding. If the brand is not remembered, the ad is useless.<span class="zh-full" lang="zh-Hant">傳達內容、執行手法、代言人和品牌記憶。品牌沒被記住，廣告就沒用。</span></p></details>
+<details><summary>Why are emotional appeals harder to copy than rational ones?<span class="zh-full" lang="zh-Hant">為什麼感性訴求比理性訴求難模仿？</span></summary><p>Facts can be matched or refuted by a rival; a feeling tied to a brand cannot. Example: a funny shampoo ad versus a list of ingredients.<span class="zh-full" lang="zh-Hant">事實可以被對手追上或反駁，連到品牌的情緒則不行。例如一支搞笑洗髮精廣告，對比一份成分表。</span></p></details>
+<details><summary>What is the vampire effect?<span class="zh-full" lang="zh-Hant">什麼是吸血鬼效應？</span></summary><p>People remember the celebrity but not the brand, as when George Clooney promotes both Nespresso and Omega.<span class="zh-full" lang="zh-Hant">大家記得名人卻記不得品牌，例如 George Clooney 同時代言 Nespresso 和 Omega。</span></p></details>
+<details><summary>Why would a luxury brand avoid bus ads?<span class="zh-full" lang="zh-Hant">為什麼精品品牌會避開公車廣告？</span></summary><p>The medium is part of the image; Louis Vuitton belongs in Vogue, not on the back of a bus.<span class="zh-full" lang="zh-Hant">媒體是形象的一部分；Louis Vuitton 應該出現在 Vogue，而不是公車車尾。</span></p></details>
+<details><summary>Name the four budget methods.<span class="zh-full" lang="zh-Hant">說出四種預算方法。</span></summary><p>Affordable, percentage of sales, competitive parity and objective and task. The lecturer calls objective and task "arguably the best".<span class="zh-full" lang="zh-Hant">量力而為法、銷售百分比法、競爭對等法和目標任務法。老師說目標任務法「可以說是最好的」。</span></p></details>
+<details><summary>Should you cut ads in a recession?<span class="zh-full" lang="zh-Hant">經濟衰退時該砍廣告嗎？</span></summary><p>Usually not. If rivals go quiet, your share of voice rises, and brands that keep advertising recover better.<span class="zh-full" lang="zh-Hant">通常不該。對手安靜時，你的聲量占比會上升，而持續打廣告的品牌復甦得比較好。</span></p></details>
+<details><summary>What does CPM measure?<span class="zh-full" lang="zh-Hant">CPM 衡量什麼？</span></summary><p>Media cost per thousand people reached. A TV campaign of 60 million baht reaching 20 million people has a CPM of 3,000 baht, yet the total is still huge.<span class="zh-full" lang="zh-Hant">每觸及一千人的媒體成本。花 6,000 萬泰銖觸及 2,000 萬人的電視廣告，CPM 是 3,000 泰銖，但總額仍然很大。</span></p></details>
+<details><summary>How can you measure a digital ad?<span class="zh-full" lang="zh-Hant">數位廣告要怎麼衡量？</span></summary><p>Set an objective first, then give the campaign its own link or QR code and a landing page nobody else uses.<span class="zh-full" lang="zh-Hant">先設定目標，再給活動專屬的連結或 QR code，以及只有它會導過去的登陸頁。</span></p></details>
+<details><summary>What is IMC?<span class="zh-full" lang="zh-Hant">什麼是 IMC？</span></summary><p>Planning every message around one theme so the pieces reinforce each other, such as a billboard that reminds you of a TV ad.<span class="zh-full" lang="zh-Hant">讓所有訊息圍繞同一主題、彼此加強，例如看板讓你想起電視廣告。</span></p></details>
+<details><summary>How is publicity different from advertising?<span class="zh-full" lang="zh-Hant">公共報導和廣告有什麼不同？</span></summary><p>It is not paid for directly, so it is more credible but hard to control, like Lisa's favorite meatballs.<span class="zh-full" lang="zh-Hant">它不是直接付錢買的，所以比較可信但難以控制，例如 Lisa 最愛的肉丸。</span></p></details>
+<details><summary>Give a simple definition of PR.<span class="zh-full" lang="zh-Hant">給公關一個簡單的定義。</span></summary><p>The use of information to influence public opinion, for publics such as customers, employees, government and neighbors.<span class="zh-full" lang="zh-Hant">用資訊影響大眾意見，對象包括顧客、員工、政府和鄰居等公眾。</span></p></details>
+<details><summary>How did Colgate handle the pork-fat rumor?<span class="zh-full" lang="zh-Hant">Colgate 如何處理豬油謠言？</span></summary><p>Its PR firm used an independent laboratory to prove there was no pork fat, then communicated the result.<span class="zh-full" lang="zh-Hant">它的公關公司請獨立實驗室證明沒有豬油，再把結果傳達出去。</span></p></details>
+<details><summary>What did Tylenol do after the poisonings?<span class="zh-full" lang="zh-Hant">Tylenol 在下毒事件後做了什麼？</span></summary><p>A full US recall, honest updates, a caplet and tamper-evident packaging. It returned to market leader.<span class="zh-full" lang="zh-Hant">全美回收、誠實更新、改成膠囊錠並採用防拆封包裝，最後重回市場第一。</span></p></details>
+<details><summary>What should you check before sponsoring an event?<span class="zh-full" lang="zh-Hant">贊助活動前要先確認什麼？</span></summary><p>The match with the brand, whether the size fits your market, and the KPIs. Lenovo's Olympic deal lifted awareness from about 4% to 10%.<span class="zh-full" lang="zh-Hant">和品牌配不配、規模是否符合你的市場，以及 KPI。Lenovo 的奧運贊助讓知名度從約 4% 升到 10%。</span></p></details>
+</div>
+
+<h2 id="answer-templates">14. Answer templates<span class="zh-full" lang="zh-Hant">14. 答題模板</span></h2>
+<div class="answer-example"><b>Judge an ad<span class="zh-full" lang="zh-Hant">評論一支廣告</span></b><p>The objective of this ad is [awareness, trial, positioning or reminding], because the brand is [new or established]. Its execution [describe] is [distinctive or forgettable], and the brand is [clearly or not clearly] remembered, so I would [keep or change] [element].<span class="zh-full" lang="zh-Hant">這支廣告的目標是［知名度、試用、定位或提醒］，因為品牌是［新的或老牌］。它的執行手法［描述］很［有辨識度或容易忘記］，品牌［有或沒有］被清楚記住，所以我會［保留或改變］［元素］。</span></p></div>
+<div class="answer-example"><b>Choose a presenter<span class="zh-full" lang="zh-Hant">選擇代言人</span></b><p>[Presenter] fits [brand] because of [expertise, similarity or image]. The risk is [cost, scandal or the vampire effect], since [reason], so I would [action].<span class="zh-full" lang="zh-Hant">［代言人］適合［品牌］，因為［專業、相似感或形象］。風險是［成本、醜聞或吸血鬼效應］，因為［原因］，所以我會［行動］。</span></p></div>
+<div class="answer-example"><b>Set the budget<span class="zh-full" lang="zh-Hant">設定預算</span></b><p>I would start from the objective of [objective] and price the tasks it needs. If that is not affordable, I would [match share of voice or phase it], and I would not cut spending just because sales fell, because [reason].<span class="zh-full" lang="zh-Hant">我會從［目標］出發，估算需要的工作與費用。如果負擔不起，我會［比照聲量占比或分階段執行］，而且不會只因為業績下滑就砍預算，因為［原因］。</span></p></div>
+<div class="answer-example"><b>Respond to a rumor<span class="zh-full" lang="zh-Hant">回應謠言</span></b><p>A denial from us alone will not be trusted, so I would use [independent lab, media visit or respected authority] to show [fact], respond within [time], and monitor [channels]. I would not say anything we cannot prove.<span class="zh-full" lang="zh-Hant">只有我們自己否認不會被相信，所以我會用［獨立實驗室、邀媒體參觀或權威機構］來證明［事實］，在［時間］內回應，並監看［管道］。我不會說任何無法證明的話。</span></p></div>
+<div class="answer-example"><b>Choose an event<span class="zh-full" lang="zh-Hant">選擇活動</span></b><p>[Event] [matches or does not match] our brand because [reason], and its size [fits or is overkill for] our market. I would measure it by [KPI 1] and [KPI 2].<span class="zh-full" lang="zh-Hant">［活動］和我們的品牌［配或不配］，因為［原因］，而且它的規模對我們的市場來說［剛好或殺雞用牛刀］。我會用［KPI 1］和［KPI 2］來衡量。</span></p></div>
+<p class="note-small">Sources: course slides, lecture and discussion video for Session 10, Strategic Marketing Management.<span class="zh-full" lang="zh-Hant">來源：策略行銷管理第 10 堂的課程投影片、講課與討論影片。</span></p>
+
+</article></main></div>
+<script>'use strict';
+(() => {
+  const isBilingual=document.documentElement.dataset.bilingual==='true';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bi=(en,zh)=>esc(en)+(isBilingual?'<span class="zh-full" lang="zh-Hant">'+esc(zh)+'</span>':'');
+  const header=document.querySelector('.top');
+  const measure=()=>document.documentElement.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+  measure();window.addEventListener('resize',measure);if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
+  const toc=document.getElementById('toc'),rail=document.getElementById('rail'),tocButton=document.getElementById('tocBtn');
+  toc.replaceChildren();
+  const headings=[...document.querySelectorAll('.doc>h2,.doc>h3')];
+  headings.forEach(h=>{const li=document.createElement('li'),a=document.createElement('a');li.className=h.tagName.toLowerCase();li.dataset.id=h.id;a.href='#'+h.id;a.innerHTML=h.innerHTML;li.append(a);toc.append(li)});
+  tocButton.setAttribute('aria-controls','rail');
+  tocButton.addEventListener('click',()=>{const on=rail.classList.toggle('open');tocButton.setAttribute('aria-expanded',String(on))});
+  toc.addEventListener('click',e=>{if(e.target.closest('a')){rail.classList.remove('open');tocButton.setAttribute('aria-expanded','false')}});
+  if('IntersectionObserver' in window){const ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;toc.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));toc.querySelector('li[data-id="'+e.target.id+'"] a')?.classList.add('on')}),{rootMargin:'-100px 0px -65% 0px'});headings.forEach(h=>ob.observe(h))}
+  document.querySelectorAll('[data-reveal-all]').forEach(button=>button.addEventListener('click',()=>{
+    const items=[...button.parentElement.nextElementSibling.querySelectorAll('details')],open=!items.every(d=>d.open);
+    items.forEach(d=>d.open=open);button.setAttribute('aria-expanded',String(open));button.innerHTML=open?bi('Hide all answers','隱藏全部答案'):bi('Show all answers','顯示全部答案');
+  }));
+
+
+  const Widgets={};
+  Widgets['choice-quiz']=host=>{
+    const set=quizSets[host.dataset.set];if(!set)return;let index=0;
+    const item=host.querySelector('.quiz-item'),choices=host.querySelector('.m-choices'),feedback=host.querySelector('.m-feedback'),progress=host.querySelector('.m-progress'),next=host.querySelector('.quiz-next');
+    const buttons=set.options.map((opt,i)=>{const b=document.createElement('button');b.type='button';b.dataset.option=String(i);b.innerHTML=bi(opt[0],opt[1]);choices.append(b);return b});
+    const render=()=>{
+      const [prompt]=set.items[index];
+      item.innerHTML=bi(prompt[0],prompt[1]);
+      progress.innerHTML=bi('Item '+(index+1)+' of '+set.items.length,'第 '+(index+1)+'／'+set.items.length+' 題');
+      feedback.className='m-feedback';feedback.innerHTML=bi('Choose an answer to see the reasoning.','選一個答案，看推理。');
+      buttons.forEach(b=>{b.disabled=false;b.classList.remove('correct','incorrect');b.removeAttribute('aria-pressed')});
+    };
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+      const [,answer,why]=set.items[index],right=i===answer;
+      buttons.forEach((x,j)=>{x.disabled=true;x.setAttribute('aria-pressed',String(j===i));if(j===answer)x.classList.add('correct');else if(j===i)x.classList.add('incorrect')});
+      const correct=set.options[answer];
+      feedback.className='m-feedback '+(right?'good':'bad');
+      feedback.innerHTML='<b>'+bi(right?'Correct: '+correct[0]+'.':'Answer: '+correct[0]+'.',right?'答對：'+correct[1]+'。':'答案：'+correct[1]+'。')+'</b> '+bi(why[0],why[1]);
+    }));
+    next.addEventListener('click',()=>{index=(index+1)%set.items.length;render()});
+    render();
+  };
+  const quizSets={
+    adtype:{options:[['Primary demand','品類需求'],['Selective','選擇性'],['Direct response','直接回應'],['Corporate','企業']],items:[
+      [['"Drink more milk every day."','「每天多喝牛奶。」'],0,['It grows the whole category, not one brand.','它擴大的是整個品類，不是單一品牌。']],
+      [['"Call now: half price for the first 100 callers."','「現在來電：前 100 名半價。」'],2,['It asks for immediate action.','它要求立刻行動。']],
+      [['A bank celebrates 100 years of serving Thailand.','一家銀行慶祝服務泰國 100 年。'],3,['It promotes the company as a whole.','它宣傳的是整家公司。']],
+      [['A shampoo ad showing why its formula beats rival brands.','洗髮精廣告說明自家配方為何勝過對手。'],1,['One brand against the competition.','單一品牌對上競爭者。']],
+      [['"Why spend more time making dinner than eating it? Eat beef."','「為什麼煮晚餐比吃晚餐還久？吃牛肉吧。」'],0,['It sells beef in general, for all producers.','它推的是牛肉這個品類，對所有業者都有利。']],
+      [['"Order today and get free delivery by tonight."','「今天下單，今晚免運送達。」'],2,['A deadline asks people to act now.','用期限要求大家立刻行動。']]
+    ]},
+    budget:{options:[['Affordable','量力而為'],['Percentage of sales','銷售百分比'],['Competitive parity','競爭對等'],['Objective and task','目標任務']],items:[
+      [['A startup spends whatever is left after rent and salaries.','新創公司付完房租和薪水後，剩多少就花多少。'],0,['Spending what you can, with no link to goals.','有多少花多少，和目標沒有連結。']],
+      [['A firm always spends 5% of last year\'s sales on ads.','公司每年固定把去年營收的 5% 花在廣告。'],1,['A fixed share of sales; it falls when sales fall.','固定比例的營收；營收掉，預算就跟著掉。']],
+      [['A rival spends 50 million baht, so we spend 50 million too.','對手花 5,000 萬泰銖，所以我們也花 5,000 萬。'],2,['Matching share of voice, "a shouting match".','比照聲量占比，就像「大聲比賽」。']],
+      [['We need 30% awareness in Bangkok, so we price the reach that requires.','我們需要曼谷 30% 的知名度，所以估算達成所需的觸及成本。'],3,['The budget comes from what the objective needs.','預算來自目標的需要。']],
+      [['Sales dropped, so the ad budget drops automatically.','銷售下滑，廣告預算就自動減少。'],1,['The lecturer\'s warning: cutting ads because sales fall is not wise.','老師的警告：因為業績下滑就砍廣告並不明智。']]
+    ]},
+    event:{options:[['Natural match','天生相配'],['Spectator awareness','觀眾知名度'],['Overkill','殺雞用牛刀']],items:[
+      [['Rolex sponsors a tennis championship.','Rolex 贊助網球錦標賽。'],0,['Prestige, precision and winning fit both.','聲望、精準和勝利，兩者都對得上。']],
+      [['Carlsberg sponsors a football league.','Carlsberg 贊助足球聯賽。'],1,['Players do not drink it on the pitch; it targets fans watching.','球員不會在場上喝；目標是看球的球迷。']],
+      [['A small Chiang Mai café sponsors the Olympics.','清邁一家小咖啡店贊助奧運。'],2,['Viewers around the world will not visit one café.','全世界的觀眾不會去一家咖啡店。']],
+      [['Red Bull runs a cliff-diving event.','Red Bull 舉辦懸崖跳水活動。'],0,['Energy and extreme sports are the brand.','能量和極限運動就是這個品牌本身。']],
+      [['Coca-Cola sponsors a singing contest on TV.','Coca-Cola 贊助電視歌唱比賽。'],1,['Singers are not the users; the brand keeps awareness with the audience.','歌手不是使用者；品牌是在觀眾心中維持知名度。']],
+      [['A phone brand runs a hands-on launch in a local mall.','手機品牌在附近商場辦可試用的發表會。'],0,['Right size and real interaction with likely buyers.','規模剛好，能和潛在買家真正互動。']]
+    ]}
+  };
+  const press=(btns,on)=>btns.forEach(b=>b.setAttribute('aria-pressed',String(b===on)));
+  Widgets['cpm']=host=>{
+    const presets=[[60000000,20000000],[150000,10000]];
+    const cost=host.querySelector('#cpmCost'),reach=host.querySelector('#cpmReach'),btns=[...host.querySelectorAll('[data-preset]')],out=k=>host.querySelector('[data-out="'+k+'"]');
+    const f0=n=>Math.round(n).toLocaleString('en-US'),f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const calc=()=>{const c=Math.max(0,+cost.value||0),r=Math.max(1,+reach.value||1),cpm=c/(r/1000);
+      out('cpm').textContent=f0(cpm);out('per').textContent=f2(c/r);out('total').textContent=f0(c);
+      let en,zh;
+      if(c>=10000000){en='Cheap per person, but '+f0(c)+' baht in total: "talk to the accounting people".';zh='每人很便宜，但總額是 '+f0(c)+' 泰銖：「去問問會計部門吧」。'}
+      else if(cpm>=10000){en='Small total budget, but expensive per thousand people and a narrow reach.';zh='總預算小，但每千人成本高，觸及範圍也窄。'}
+      else{en='Compare both numbers: CPM shows efficiency per person; the total shows what you must actually pay.';zh='兩個數字都要看：CPM 顯示每人效率，總額才是你實際要付的錢。'}
+      out('note').innerHTML=bi(en,zh)};
+    btns.forEach((x,i)=>x.addEventListener('click',()=>{press(btns,x);cost.value=presets[i][0];reach.value=presets[i][1];calc()}));
+    [cost,reach].forEach(x=>x.addEventListener('input',()=>{press(btns,null);calc()}));calc();
+  };
+
+  window.MktWidgets={mount:root=>root.querySelectorAll('[data-mk]').forEach(host=>{if(!host.dataset.mounted&&Widgets[host.dataset.mk]){Widgets[host.dataset.mk](host);host.dataset.mounted='true'}})};
+  window.MktWidgets.mount(document);
+})();
+</script>
+
+<script>
+'use strict';
+(function(){
+ const $=(id)=>document.getElementById(id);
+ // Practice mode does not affect the teaching tools or cold-call answers.
+ const practiceToggle=$('practiceToggle'),practiceState=$('practiceState');
+ const practicePrompts=[...document.querySelectorAll('.practice-prompt')];
+ practiceToggle.addEventListener('click',()=>{
+   const isOn=practiceToggle.getAttribute('aria-pressed')!=='true';
+   practiceToggle.setAttribute('aria-pressed',String(isOn));
+   practiceState.innerHTML=isOn?'On':'Off';practiceToggle.querySelector(':scope > .zh-full').innerHTML='練習模式：'+(isOn?'開啟':'關閉');
+   practicePrompts.forEach(prompt=>{prompt.hidden=!isOn});
+ });
+})();
+</script><script>
+(function(){
+const toggle=document.getElementById('zhToggle'),label=document.getElementById('zhModeLabel');
+const key='study-notes-show-zh';
+function syncOptions(on){document.querySelectorAll('option[data-zh]').forEach(o=>{if(!o.dataset.en)o.dataset.en=o.textContent;o.textContent=o.dataset.en+(on&&o.dataset.zh?'／'+o.dataset.zh:'')})}
+function set(on){toggle.checked=on;document.body.classList.toggle('show-zh',on);label.textContent=on?'ON':'OFF';syncOptions(on);try{localStorage.setItem(key,on?'1':'0')}catch(e){}}
+let initial=false;
+set(initial);toggle.addEventListener('change',()=>set(toggle.checked));
+const header=document.querySelector('.top');function measure(){document.documentElement.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
+if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);measure();
+})();
+</script><script>(()=>{const h=document.querySelector('.top');if(!h)return;const f=()=>document.documentElement.style.setProperty('--header-height',Math.ceil(h.getBoundingClientRect().height)+'px');f();if('ResizeObserver'in window)new ResizeObserver(f).observe(h);window.addEventListener('resize',f)})();</script><script>(() => {
+  const bilingual=!!document.getElementById('zhToggle');
+  const tables=[...document.querySelectorAll('article .tbl')];
+  const entries=tables.map(table=>{
+    const hint=document.createElement('p');hint.className='table-scroll-hint';
+    hint.textContent='Swipe or use arrow keys to see the rest of the table.';
+    if(bilingual){const zh=document.createElement('span');zh.className='zh-full';zh.lang='zh-Hant';zh.textContent='可左右滑動，或用方向鍵查看完整表格。';hint.append(zh)}
+    table.before(hint);table.setAttribute('aria-label','Scrollable study table');
+    return {table,hint};
+  });
+  const refresh=()=>entries.forEach(({table,hint})=>{
+    const wide=table.scrollWidth>table.clientWidth+2;hint.hidden=!wide;
+    if(wide)table.tabIndex=0;else table.removeAttribute('tabindex');
+  });
+  refresh();window.addEventListener('resize',refresh);
+  if('ResizeObserver'in window){const observer=new ResizeObserver(refresh);tables.forEach(t=>observer.observe(t))}
+  if(document.fonts)document.fonts.ready.then(refresh);
+})();
+</script></body></html>
