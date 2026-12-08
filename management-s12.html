@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>Final Team Presentation · Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--tone-ffffff); }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: var(--tone-ffffff); background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--tone-ffffff); font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: var(--tone-ffffff); text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: var(--tone-ffffff); background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+html{scroll-padding-top:calc(var(--header-height,64px) + 12px)}@media(max-width:900px){.rail.open{top:var(--header-height,64px);max-height:calc(100vh - var(--header-height,64px));bottom:0}}
+.culture-rows{display:grid;gap:18px;margin:18px 0}.culture-row{border-bottom:1px solid var(--line);padding-bottom:12px}.culture-row:last-child{border:0}.culture-dimension{font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--accent-ink)}.culture-bar{display:grid;grid-template-columns:100px minmax(0,1fr) 30px;gap:9px;align-items:center;margin:5px 0;font-size:.8rem}.culture-track{height:11px;background:var(--bg);border-radius:99px;overflow:hidden}.culture-track i{display:block;height:100%;background:var(--accent);border-radius:99px}.culture-bar.comparison .culture-track i{background:var(--demand)}.culture-bar output{font-family:var(--mono);text-align:right}.culture-cue{font:500 .8rem var(--mono);color:var(--accent-ink);margin-top:5px}.culture-compact p{margin:.4rem 0}.culture-answer{padding:14px;background:var(--tint);border-radius:8px;min-height:84px}.culture-answer p{margin:4px 0}.culture-count{font-size:.78rem;color:var(--muted)}.culture-roles{display:flex;flex-wrap:wrap;gap:6px}.culture-roles button{font-size:.8rem}.eq-controls label{min-width:0;max-width:100%}.eq-controls select{display:block;width:100%;max-width:100%;margin-top:5px}.source{margin-top:1rem}@media(max-width:560px){.culture-bar{grid-template-columns:82px minmax(0,1fr) 25px;gap:7px}.eq-controls button{padding:7px 9px}.hint{flex-wrap:wrap}.doc td,.doc th{padding:8px}}
+
+.context-diagram .flow{align-items:center;gap:5px;font-size:.8rem;margin:.8rem 0}.context-diagram .flow span{padding:4px 7px}.context-diagram small{display:block;color:var(--muted);font-size:.8rem;margin-top:7px}
+.message-chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;margin:1rem 0}.message-chain>div{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:13px}.message-chain>div.hi{background:var(--tint);border-color:var(--accent)}.message-chain b{font-size:.83rem;color:var(--accent-ink)}.message-chain p{margin:5px 0 0;font-size:.9rem}.message-chain>i{font-style:normal;color:var(--accent)}
+.culture-map{margin:1.2rem 0 1.7rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}.chart-axis-label,.culture-map figcaption{font:500 .8rem/1.6 var(--sans);color:var(--muted)}.pd-ua-chart{width:100%;max-width:560px;height:auto;display:block;margin:5px auto}.chart-grid{stroke:var(--line);stroke-width:1;fill:none}.chart-axis{stroke:var(--muted);stroke-width:1.3;fill:none}.chart-tick{fill:var(--muted);font:400 14px var(--mono)}.chart-country{font:500 16px var(--sans)}
+.culture-cue{font-family:var(--sans)}
+@media(max-width:560px){.message-chain{grid-template-columns:minmax(0,1fr);gap:6px}.message-chain>i{text-align:center;transform:rotate(90deg)}.culture-map{padding:10px}.chart-country{font-size:18px}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+
+/* Full Chinese support is additive; existing short Chinese aides remain. */
+body:not(.show-zh) .zh-full,body:not(.show-zh) .zh-svg{display:none!important}
+.zh-full{display:none;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important;letter-spacing:normal;text-transform:none;min-width:0;min-height:0;width:auto;height:auto;color:var(--accent-ink);font-family:var(--sans);font-size:.88em;font-weight:400;line-height:1.7;margin-top:5px;overflow-wrap:anywhere;white-space:normal}
+body.show-zh .zh-full{display:block}
+.zh-svg{display:none;font-size:9px;font-family:var(--sans);font-weight:400}
+body.show-zh .zh-svg{display:inline}
+.doc h1>.zh-full,.doc h2>.zh-full,.doc h3>.zh-full{font-size:.65em;line-height:1.5;font-weight:500}
+.doc h4>.zh-full{font-size:.78em}
+.top .zh-full{color:var(--accent-ink)}
+.top .zh-full,.rail .zh-full{font-size:.78em;line-height:1.4;margin-top:2px}
+button .zh-full,label .zh-full,.pb .zh-full{font-size:.78em;line-height:1.5;margin-top:2px}
+body.show-zh .pb{grid-template-columns:minmax(84px,112px) minmax(0,1fr) 76px}
+body.show-zh .g-stats dt{display:block}
+body.show-zh .g-stats dd{overflow-wrap:anywhere;white-space:normal}
+body.show-zh .g-stats dd .zh-full{font-size:.68em}
+body.show-zh .sl label{align-items:flex-start}
+body.show-zh .sl output{white-space:normal;text-align:right}
+body.show-zh .flow>span,body.show-zh .chapterline>span{white-space:normal;height:auto}
+body.show-zh .g-kicker .zh-full,body.show-zh .tag .zh-full{font-size:.9em}
+body.show-zh .chip{height:auto}
+body.show-zh .chip em .zh-full{color:inherit}
+body.show-zh .cmp-sel select{max-width:100%}
+.seg button[aria-checked="true"] .zh-full,.tabs button[aria-selected="true"] .zh-full{color:inherit}
+.topswitch{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap;color:var(--muted);font:500 .72rem var(--sans)}
+.topswitch input{appearance:none;width:28px;height:16px;border:1px solid var(--tone-d5c6ca);border-radius:999px;background:var(--tone-eee6e8);position:relative;cursor:pointer;flex:none}
+.topswitch input:after{content:"";position:absolute;width:10px;height:10px;left:2px;top:2px;background:var(--tone-ffffff);border-radius:50%;box-shadow:0 1px 2px var(--tone-77777755)}
+.topswitch input:checked{background:var(--accent)}
+.topswitch input:checked:after{left:14px}
+.topswitch input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){.top-in .crumbs{flex-basis:100%}.top-in .toc-btn{order:1}.top-in .topswitch{order:2;margin-left:0}.top-in .sessions{order:3;margin-left:auto}.top-in .sessions .pill{padding:3px 9px}body.show-zh .pb{grid-template-columns:85px minmax(0,1fr) 65px;gap:5px}.topswitch{font-size:.68rem}.top-in{gap:8px}}
+@media print{.topswitch{display:none}.zh-full{break-inside:avoid}}
+
+/* Shared reading rhythm, with room for each chapter's own teaching tools. */
+.doc select{font-family:var(--sans);font-size:.88rem}
+html{scroll-padding-top:calc(var(--header-height,64px) + 12px)}
+@media(max-width:900px){.rail.open{top:var(--header-height,64px);bottom:0;inset-inline:0;max-height:calc(100vh - var(--header-height,64px))}}
+body.show-zh .legend>span,body.show-zh .steps li,body.show-zh .six>div,body.show-zh .qa summary,body.show-zh .chk{flex-wrap:wrap}
+body.show-zh .legend>span>.zh-full,body.show-zh .steps li>.zh-full,body.show-zh .six>div>.zh-full,body.show-zh .qa summary>.zh-full,body.show-zh .chk>.zh-full{flex:0 0 100%;min-width:0}
+body.show-zh .steps li{display:list-item;list-style:none}
+body.show-zh .steps li:before{display:inline-block;margin-right:10px;vertical-align:middle}
+body.show-zh .six>div>.zh-full{margin-left:34px;flex-basis:calc(100% - 34px)}
+body.show-zh .seg{flex-wrap:wrap;max-width:100%}
+body.show-zh .seg button{min-width:0;white-space:normal}
+body.show-zh .spectrum{min-width:0}
+body.show-zh .spectrum>span{min-width:0;overflow-wrap:anywhere}
+body.show-zh .formula>.zh-full{white-space:normal;font-family:var(--sans)}
+body.show-zh .mw .tabs button,body.show-zh .mw .qz-o,body.show-zh .graph .g-btn{overflow-wrap:anywhere}
+body.show-zh .funnel-level{height:auto;min-height:68px;flex-direction:column;gap:1px;white-space:normal;line-height:1.3}
+body.show-zh .funnel-level .zh-full{color:inherit;margin-top:0;font-size:.75em}
+body.show-zh .decision-step{height:auto;min-height:100px}
+body.show-zh .m-control label{flex-wrap:wrap}
+body.show-zh .m-control label .zh-full{flex-basis:100%;text-align:left}
+body.show-zh .decision-step>.zh-full{font-size:.8em;line-height:1.45}
+body.show-zh .score .up b:after{content:'改善'}
+body.show-zh .score .down b:after{content:'惡化'}
+@media(max-width:560px){body.show-zh .spectrum{grid-template-columns:minmax(0,1fr)}body.show-zh .m-choices button{min-height:65px}}
+
+/* Optional, distraction-free thinking prompts; hidden unless Practice mode is on. */
+
+.practice-toggle{font:500 .78rem var(--sans);padding:5px 11px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.practice-toggle:hover,.practice-toggle:focus-visible{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle .mode-state{font-weight:700}
+.practice-prompt[hidden]{display:none!important}
+.practice-prompt{border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--paper);padding:11px 15px;margin:1rem 0 1.7rem;font-size:.91rem;line-height:1.65}
+.practice-prompt strong{display:block;color:var(--accent-ink);font-size:.81rem;margin-bottom:2px}
+.practice-prompt p{margin:0}
+@media(prefers-reduced-motion:reduce){.practice-toggle{transition:none}}
+
+.page-tools{display:flex;align-items:center;gap:14px;margin-left:8px;flex-shrink:0}
+.page-tools .topswitch{margin-left:0}
+.page-tools .practice-toggle{font-size:.72rem;padding:5px 10px}
+.page-tools .practice-toggle>.zh-full{display:none!important}
+body.show-zh .page-tools .practice-toggle{white-space:normal}
+.eq-controls label{min-width:0;max-width:100%}
+.eq-controls select{display:block;max-width:100%;margin-top:5px}
+body.show-zh .eq-controls button .zh-full{color:inherit}
+@media(max-width:560px){.top-in .sessions{order:2}.top-in .page-tools{order:3;flex-basis:100%;margin-left:0;justify-content:flex-end;padding-bottom:3px;gap:14px}.top-in .page-tools .topswitch{margin-left:0}.top-in{row-gap:6px}}
+@media print{.page-tools{display:none}}
+
+
+body.show-zh .culture-roles button{min-width:0;white-space:normal}
+body.show-zh .culture-cue .zh-full{font-family:var(--sans)}
+.chart-zh-key{font-size:.78rem;line-height:1.7;margin-top:8px}
+
+/* Expanded activity uses the existing colors, typography and bilingual switch. */
+.boss-controls[hidden],.boss-panel[hidden]{display:none!important}
+.boss-controls{position:relative;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.boss-controls>span{flex-basis:100%;font-size:.85rem;font-weight:700;color:var(--accent-ink)}
+.boss-panel{margin-top:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.boss-panel h3{margin-top:1rem}.boss-panel h4{font-size:1.03rem;color:var(--accent-ink);margin:2rem 0 .65rem}
+.boss-panel blockquote{margin:1rem 0;padding:10px 18px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0}
+
+.boss-panel .tbl th[scope="row"]{background:transparent;font-weight:600;width:23%}
+.boss-matrix table{min-width:650px}.boss-matrix td{width:38%}.supplement{margin:1.3rem 0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.supplement>summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}.supplement .culture-map{border:0;padding-inline:0}
+@media(max-width:560px){.culture-bar{grid-template-columns:80px minmax(0,1fr) 28px}.boss-controls button{flex:1 1 120px}.boss-panel .tbl{font-size:.85rem}}
+@media print{.boss-controls{display:none!important}.boss-panel[hidden]{display:block!important}.boss-panel{break-before:page}.boss-panel h3,.boss-panel h4{break-after:avoid}.tbl{overflow:visible}.boss-matrix table{min-width:0}tr{break-inside:avoid}.supplement{display:none}.top,.rail{display:none!important}.wrap{display:block}.doc{max-width:none}main{padding:0}.boss-panel .qa details:not([open])>p{display:block}}
+
+.boss-panel .boss-analysis table{min-width:820px;table-layout:fixed}.boss-panel .boss-analysis th[scope="row"],.boss-panel .boss-analysis td{width:auto}.boss-analysis th,.boss-analysis td{overflow-wrap:break-word}
+@media print{.boss-panel .boss-analysis table{min-width:0}}
+</style>
+<style id="system-theme">
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-77777755: #77777755;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d5c6ca: #d5c6ca;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee6e8: #eee6e8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-77777755: #00000066;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d5c6ca: #8B737F;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee6e8: #4B3E45;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+  .topswitch input:after { background: var(--fg); }
+  .topswitch input:checked:after { background: var(--paper); }
+  .m-action.primary .zh-full, .m-pillrow button[aria-pressed="true"] .zh-full,
+  a.cta .zh-full, .risk b .zh-full, .hint b .zh-full, .tcard .tnum .zh-full { color: inherit; }
+}
+</style>
+<style>
+/* Session 8 culture components */
+svg.org{font-family:var(--sans);width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+svg.org text{fill:var(--fg);font-size:12.5px;font-weight:500}
+svg.org text.sm{font-size:10.5px;fill:var(--muted);font-weight:400}
+svg.org .bx{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
+svg.org .bx.hi{fill:var(--tint);stroke:var(--accent);stroke-width:1.6}
+svg.org .bx.cu{fill:var(--tone-eaf5ee);stroke:var(--tone-6fae8b)}
+svg.org .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg.org .ar{stroke:var(--accent-ink);stroke-width:1.6}
+svg .arw{fill:var(--accent)}
+.figbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin:1rem 0}
+.figbox figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.checks{list-style:none;padding-left:0!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:1rem 0}
+.checks li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.86rem;line-height:1.45;margin:0}
+.checks li b{display:block;color:var(--accent-ink);font-size:.78rem;margin-bottom:2px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:1rem 0}
+.pyr>div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center;font-size:.86rem;line-height:1.45}
+.pyr>div b{display:block;color:var(--accent-ink)}
+.pyr>div span{color:var(--muted);font-size:.8rem}
+.pyr .l4{width:46%}.pyr .l3{width:60%}.pyr .l2{width:76%}.pyr .l1{width:92%;background:var(--tint);border-color:var(--accent)}
+.ev-tabs [role=tabpanel]{padding-top:12px}
+.ev-tabs h4{font-family:var(--serif);font-size:1.08rem;margin:2px 0 6px}
+.ev-meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ev-meta span{font-size:.74rem;background:var(--tint);color:var(--accent-ink);padding:2px 9px;border-radius:999px;font-weight:500}
+.mw-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px}
+@media(max-width:760px){.checks{grid-template-columns:minmax(0,1fr)}.pyr .l4,.pyr .l3,.pyr .l2,.pyr .l1{width:100%}}
+@media print{.ev-tabs [role=tabpanel][hidden]{display:block!important}.ev-tabs .tabs{display:none}}
+</style><style>.rp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.rp-lbl{min-width:6.5rem;font-weight:600;font-size:.86rem}.rp-opts{display:flex;flex-wrap:wrap;gap:6px}.rp-b{font:500 .86rem var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--fg);padding:6px 14px;border-radius:999px;cursor:pointer}.rp-b:hover{border-color:var(--accent)}.rp-b[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--tone-ffffff)}.rp-b[aria-pressed=true] .zh-full{color:inherit}.rp-out{margin-top:12px;background:var(--tint);border-radius:10px;padding:12px 14px}.rp-out p{margin:.25rem 0}.rp-r{font-weight:700;color:var(--accent-ink)}.rp-style{font-weight:600}.rp-wait{color:var(--muted)}</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arw"/></marker><marker id="arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arw"/></marker></defs></svg><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Study Notes<span class="zh-full" lang="zh-Hant">學習筆記</span></a><span>/</span><a href="management.html">Management<span class="zh-full" lang="zh-Hant">管理學</span></a><span>/</span><b>Session 12<span class="zh-full" lang="zh-Hant">第 12 堂</span></b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents<span class="zh-full" lang="zh-Hant">目錄</span></button><nav aria-label="Sessions" class="sessions"><a class="pill" href="management-s9.html">S9</a><a class="pill" href="management-s10.html">S10</a><a class="pill" href="management-s11.html">S11</a><span aria-current="page" class="pill">S12</span></nav><div aria-label="Reading tools" class="page-tools" role="group"><label class="topswitch" for="zhToggle" title="完整中文對照；英文與原有短註解保留"><input aria-label="顯示完整繁體中文對照" id="zhToggle" role="switch" type="checkbox"/>中文 <span id="zhModeLabel">OFF</span></label><button aria-pressed="false" class="practice-toggle" id="practiceToggle" title="Show or hide short questions within chapters" type="button">Practice mode <span class="mode-state" id="practiceState">Off</span><span class="zh-full" id="practiceChinese" lang="zh-Hant">練習模式：關閉</span></button></div></div></header><div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents<span class="zh-full" lang="zh-Hant">目錄</span></p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">Managing People in Organizations · Session 12<span class="zh-full" lang="zh-Hant">組織中的人員管理・第 12 堂</span></p><h1>Final Team Presentation: ABC Company<span class="zh-full" lang="zh-Hant">期末小組報告：ABC Company</span></h1><p class="lead">Orders are late and nobody shares ideas. The manager says workers do not care. A worker says managers do not care. This page turns those two views into three solutions and a presentation plan.<span class="zh-full" lang="zh-Hant">訂單常常遲交，也沒人提意見。主管說員工不在乎，員工說主管不在乎。這一頁把兩種說法整理成三個解法和一份報告計畫。</span></p></div><h2 id="map">Chapter map<span class="zh-full" lang="zh-Hant">章節地圖</span></h2><p class="sub">Three solutions, two recommendations each.<span class="zh-full" lang="zh-Hant">三個解法，每個兩個做法。</span></p><div class="three"><div class="tcard"><span class="tnum">1</span><b>Fair rewards and better jobs<span class="zh-full" lang="zh-Hant">公平獎勵與更好的工作</span></b><p>Make effort visible and make the work less repetitive.<span class="zh-full" lang="zh-Hant">讓努力被看見，讓工作不那麼重複。</span></p><div class="tags"><span>Herzberg</span><span>Recognition</span><span>JCM</span></div></div><div class="tcard"><span class="tnum">2</span><b>Clear goals, two-way talk<span class="zh-full" lang="zh-Hant">清楚目標、雙向溝通</span></b><p>Agree on targets and check that everyone understood the task.<span class="zh-full" lang="zh-Hant">一起訂目標，確認大家都聽懂任務。</span></p><div class="tags"><span>Goal setting</span><span>Communication</span></div></div><div class="tcard"><span class="tnum">3</span><b>Develop Mr.A<span class="zh-full" lang="zh-Hant">培養 Mr.A</span></b><p>Help the manager listen first and match his style to each worker.<span class="zh-full" lang="zh-Hant">讓主管先聽，再依每個人調整領導方式。</span></p><div class="tags"><span>Theory X/Y</span><span>EQ</span><span>Type A</span><span>SLT</span></div></div></div><div class="method"><span>Hear both sides<span class="zh-full" lang="zh-Hant">聽雙方說法</span></span><i aria-hidden="true">→</i><span>Find the gap<span class="zh-full" lang="zh-Hant">找出落差</span></span><i aria-hidden="true">→</i><span>Name the issue<span class="zh-full" lang="zh-Hant">說出問題</span></span><i aria-hidden="true">→</i><span>Recommend<span class="zh-full" lang="zh-Hant">提出建議</span></span><i aria-hidden="true">→</i><span class="hi">Plan three months<span class="zh-full" lang="zh-Hant">排三個月計畫</span></span></div><h2 id="task">1. The assignment<span class="zh-full" lang="zh-Hant">1. 作業要求</span></h2><div class="assign"><b>Group project<span class="zh-full" lang="zh-Hant">小組專案</span></b><p>Act as consultants for a real organization and apply the course to it. Build a video case from interviews. Give a PowerPoint presentation with edited clips. Submit an <b>executive summary</b> and a <b>peer evaluation</b>.<span class="zh-full" lang="zh-Hant">擔任真實組織的顧問，把課程內容用上去。用訪談做成影片個案，做一份含剪輯片段的簡報，並交執行摘要和同儕評分。</span></p></div><p>A strong final presentation has five parts. Recommendations should fit together and not repeat each other.<span class="zh-full" lang="zh-Hant">好的期末報告有五個部分。建議要互相搭配，不能重複。</span></p><div class="tbl"><table><thead><tr><th scope="col">Part<span class="zh-full" lang="zh-Hant">部分</span></th><th scope="col">In this presentation<span class="zh-full" lang="zh-Hant">這份報告怎麼做</span></th><th scope="col">20 min<span class="zh-full" lang="zh-Hant">20 分鐘</span></th><th scope="col">30 min<span class="zh-full" lang="zh-Hant">30 分鐘</span></th></tr></thead><tbody><tr><th scope="row">1. Catch attention and introduce the company<span class="zh-full" lang="zh-Hant">1. 吸睛開場與公司介紹</span></th><td>Two short clips back to back: Mr.A on workers, then Mr.B on managers. Then the company background.<span class="zh-full" lang="zh-Hant">兩段短片連播：Mr.A 談員工，接著 Mr.B 談主管。然後介紹公司。</span></td><td>2</td><td>3</td></tr><tr><th scope="row">2. Show the interviews<span class="zh-full" lang="zh-Hant">2. 播放訪談</span></th><td>Edited clips of Mr.A, Mr.B and HR<span class="zh-full" lang="zh-Hant">Mr.A、Mr.B、HR 的剪輯片段</span></td><td>5</td><td>7</td></tr><tr><th scope="row">3. Present the problems<span class="zh-full" lang="zh-Hant">3. 說明問題</span></th><td>Three problems and their root causes<span class="zh-full" lang="zh-Hant">三個問題和根本原因</span></td><td>3</td><td>4</td></tr><tr><th scope="row">4. Analyze and recommend<span class="zh-full" lang="zh-Hant">4. 分析與建議</span></th><td>Solution 1, then 2, then 3<span class="zh-full" lang="zh-Hant">依序講解法 1、2、3</span></td><td>8 (3 + 2 + 3)</td><td>13 (5 + 3 + 5)</td></tr><tr><th scope="row">5. Close<span class="zh-full" lang="zh-Hant">5. 收尾</span></th><td>Three-month plan and one closing line<span class="zh-full" lang="zh-Hant">三個月計畫和一句結語</span></td><td>2</td><td>3</td></tr></tbody></table></div><p class="note-small">The assignment sheet says 20 minutes and the class outline says 30. Confirm the length before rehearsing.<span class="zh-full" lang="zh-Hant">作業說明寫 20 分鐘，課堂大綱寫 30 分鐘，排練前先確認。</span></p><h2 id="case">2. The case in brief<span class="zh-full" lang="zh-Hant">2. 個案重點</span></h2><div class="tbl"><table><thead><tr><th scope="col">Who<span class="zh-full" lang="zh-Hant">誰</span></th><th scope="col">What we know<span class="zh-full" lang="zh-Hant">已知內容</span></th></tr></thead><tbody><tr><th scope="row">ABC Company<span class="zh-full" lang="zh-Hant">ABC Company</span></th><td>Has made industrial parts for more than 15 years. 50 employees in sales, production and marketing.<span class="zh-full" lang="zh-Hant">製造工業零件超過 15 年。50 名員工，分屬業務、生產、行銷。</span></td></tr><tr><th scope="row">Mr.A, manager<span class="zh-full" lang="zh-Hant">Mr.A，主管</span></th><td>Workers only do what is in their job description. They misunderstand tasks, make mistakes and do not take responsibility. They rarely share ideas. Deadlines are often missed. Some do not respect his authority and need reminders.<span class="zh-full" lang="zh-Hant">員工只做職務說明裡的事。會誤解任務、出錯，又不負責。很少提意見，常常趕不上期限。有些人不尊重他，要一直提醒。</span></td></tr><tr><th scope="row">Mr.B, production worker<span class="zh-full" lang="zh-Hant">Mr.B，生產員工</span></th><td>Hard work is not recognized: difficult tasks bring the same pay and treatment. The job is the same every day. Favorites get better opportunities. Orders come without reasons. His manager does not understand his problems.<span class="zh-full" lang="zh-Hant">努力沒被看見：做難的工作，薪水和待遇都一樣。每天做同樣的事。主管喜歡的人機會比較好。命令不說原因，主管也不懂他的困難。</span></td></tr><tr><th scope="row">HR<span class="zh-full" lang="zh-Hant">人資</span></th><td>Interview questions: What do employees complain about most? Why do people leave? How good are managers as leaders, and what should they improve? How are rewards and promotions decided? How are workers trained, and how do they know their targets?<span class="zh-full" lang="zh-Hant">訪談題目：員工最常抱怨什麼？為什麼離職？主管的領導力如何、該改進什麼？獎勵和升遷怎麼決定？員工怎麼受訓、怎麼知道目標？</span></td></tr></tbody></table></div><p class="key">Mr.A and Mr.B describe the same factory. Employee responsibility is only part of the problem. Ineffective leadership and weak motivation systems are behind it.<span class="zh-full" lang="zh-Hant">Mr.A 和 Mr.B 講的是同一家工廠。員工不負責只是問題的一部分，背後是領導無效和激勵制度太弱。</span></p><p>The two sides feed each other:<span class="zh-full" lang="zh-Hant">兩邊互相加強：</span></p><div class="method"><span>Workers feel unvalued<span class="zh-full" lang="zh-Hant">員工覺得不被重視</span></span><i aria-hidden="true">→</i><span>They do the minimum<span class="zh-full" lang="zh-Hant">只做最低限度</span></span><i aria-hidden="true">→</i><span>Mr.A controls more<span class="zh-full" lang="zh-Hant">Mr.A 管得更緊</span></span><i aria-hidden="true">→</i><span class="hi">Workers feel even less valued<span class="zh-full" lang="zh-Hant">員工更覺得不被重視</span></span></div><h2 id="issues">3. Issue map<span class="zh-full" lang="zh-Hant">3. 問題地圖</span></h2><p class="sub">Late orders and silence are symptoms. Each has a cause the company can fix.<span class="zh-full" lang="zh-Hant">遲交和沉默是症狀，每個背後都有公司能處理的原因。</span></p><div class="tbl"><table><thead><tr><th scope="col">Problem<span class="zh-full" lang="zh-Hant">問題</span></th><th scope="col">Evidence<span class="zh-full" lang="zh-Hant">證據</span></th><th scope="col">Root cause<span class="zh-full" lang="zh-Hant">根本原因</span></th><th scope="col">Solution<span class="zh-full" lang="zh-Hant">解法</span></th></tr></thead><tbody><tr><th scope="row">Low motivation and job satisfaction<span class="zh-full" lang="zh-Hant">動力與工作滿意度低</span></th><td>Mr.B: no recognition, unfair treatment, boring work<span class="zh-full" lang="zh-Hant">Mr.B：沒被肯定、不公平、工作無聊</span></td><td>No clear and fair recognition. Repetitive job design.<span class="zh-full" lang="zh-Hant">沒有清楚公平的肯定制度，工作設計重複。</span></td><td>1. Fair rewards and better jobs<span class="zh-full" lang="zh-Hant">1. 公平獎勵與更好的工作</span></td></tr><tr><th scope="row">Mistakes and late production<span class="zh-full" lang="zh-Hant">出錯與遲交</span></th><td>Mr.A: workers misunderstand tasks. Mr.B: orders come without reasons.<span class="zh-full" lang="zh-Hant">Mr.A：員工誤解任務。Mr.B：命令不說原因。</span></td><td>Unclear goals and one-way communication<span class="zh-full" lang="zh-Hant">目標不清、單向溝通</span></td><td>2. Clear goals, two-way talk<span class="zh-full" lang="zh-Hant">2. 清楚目標、雙向溝通</span></td></tr><tr><th scope="row">Weak relationship and few ideas<span class="zh-full" lang="zh-Hant">關係差、意見少</span></th><td>Mr.A: not respected, must remind people. Mr.B: not heard.<span class="zh-full" lang="zh-Hant">Mr.A：不被尊重、要一直提醒。Mr.B：沒人聽他說。</span></td><td>Controlling style and low empathy<span class="zh-full" lang="zh-Hant">控制型領導、同理心低</span></td><td>3. Develop Mr.A<span class="zh-full" lang="zh-Hant">3. 培養 Mr.A</span></td></tr></tbody></table></div><div data-mw="abc-sort"></div><aside class="practice-prompt" hidden=""><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Mr.A says workers misunderstand tasks, then blames them for not taking responsibility. Which part of that could be his own doing?<span class="zh-full" lang="zh-Hant">Mr.A 說員工誤解任務，又怪他們不負責。這裡面有哪一部分可能是他自己造成的？</span></p></aside><h2 id="s1">4. Solution 1: Fair rewards and better jobs<span class="zh-full" lang="zh-Hant">4. 解法 1：公平獎勵與更好的工作</span></h2><p class="sub">Mr.B works hard, and nothing happens. Then he goes back to the same task.<span class="zh-full" lang="zh-Hant">Mr.B 很努力，卻什麼都沒發生，然後又回去做同樣的事。</span></p><div class="tbl"><table><thead><tr><th scope="col">Framework<span class="zh-full" lang="zh-Hant">框架</span></th><th scope="col">Framework says<span class="zh-full" lang="zh-Hant">框架怎麼說</span></th><th scope="col">Reality at ABC<span class="zh-full" lang="zh-Hant">ABC 的實際情況</span></th><th scope="col">Gap<span class="zh-full" lang="zh-Hant">落差</span></th><th scope="col">Issue<span class="zh-full" lang="zh-Hant">問題</span></th></tr></thead><tbody><tr><th scope="row">Herzberg and the recognition system<span class="zh-full" lang="zh-Hant">Herzberg 與肯定制度</span></th><td>Poor hygiene factors <span class="zh">保健因子</span> cause dissatisfaction. Motivators <span class="zh">激勵因子</span> create motivation. Recognition needs clear standards, applied fairly and regularly.<span class="zh-full" lang="zh-Hant">保健因子差會造成不滿，激勵因子才會產生動力。肯定要有清楚標準，公平而固定地執行。</span></td><td>Same pay and treatment after difficult tasks. Favorites get better opportunities.<span class="zh-full" lang="zh-Hant">做完難的工作，薪水待遇都一樣。主管喜歡的人機會比較好。</span></td><td>Motivators are missing: recognition, growth. Hygiene is weak too: supervision, fairness.<span class="zh-full" lang="zh-Hant">缺激勵因子：肯定、成長。保健因子也弱：主管、公平。</span></td><td>Workers see no link between effort and reward, so they do the minimum.<span class="zh-full" lang="zh-Hant">員工看不到努力和回報的關係，所以只做最低限度。</span></td></tr><tr><th scope="row">Job Characteristics Model<span class="zh-full" lang="zh-Hant">工作特性模型</span></th><td>Five dimensions make a job motivating: skill variety, task identity, task significance, autonomy, feedback.<span class="zh-full" lang="zh-Hant">五個面向讓工作有動力：技能多樣性、任務完整性、任務重要性、自主性、回饋。</span></td><td>The same task every day, and no response to good work<span class="zh-full" lang="zh-Hant">每天同樣的事，做得好也沒有回應</span></td><td>Skill variety and feedback are low.<span class="zh-full" lang="zh-Hant">技能多樣性和回饋都低。</span></td><td>The job is not challenging, so workers lose interest.<span class="zh-full" lang="zh-Hant">工作沒挑戰，員工失去興趣。</span></td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th scope="col">Action<span class="zh-full" lang="zh-Hant">做法</span></th><th scope="col">Owner<span class="zh-full" lang="zh-Hant">負責人</span></th><th scope="col">Why it works<span class="zh-full" lang="zh-Hant">為什麼有效</span></th><th scope="col">Timing and check<span class="zh-full" lang="zh-Hant">時程與檢查</span></th></tr></thead><tbody><tr><th scope="row"><b>1. Employee of the Month with public criteria.</b> Quality, on-time work and helping others. Add a team bonus for meeting targets. Announce every promotion or training place so anyone can apply.<span class="zh-full" lang="zh-Hant">1. 標準公開的每月最佳員工：看品質、準時、幫助別人。團隊達標另有獎金，升遷和訓練機會公開讓所有人申請。</span></th><td>HR, Mr.A and one worker representative, deciding together<span class="zh-full" lang="zh-Hant">HR、Mr.A 和一位員工代表一起決定</span></td><td>Recognition is a motivator. Open criteria and a shared decision keep out favoritism <span class="zh">偏心</span>.<span class="zh-full" lang="zh-Hant">肯定是激勵因子。標準公開、共同決定，就不會變成偏心。</span></td><td>Month 2. Check: criteria published, winner announced with reasons.<span class="zh-full" lang="zh-Hant">第 2 個月。檢查：標準已公布，公布得獎者和原因。</span></td></tr><tr><th scope="row"><b>2. Train first, then rotate.</b> Four volunteers learn a second task with a mentor for two weeks, then switch between the two. Five minutes of feedback every Friday.<span class="zh-full" lang="zh-Hant">2. 先訓練，再輪調：四位自願者跟 mentor 學第二項工作兩週，之後兩項輪流做。每週五 5 分鐘回饋。</span></th><td>Mr.A and mentors<span class="zh-full" lang="zh-Hant">Mr.A 和 mentor</span></td><td>Rotation raises skill variety. Training first keeps mistakes from rising.<span class="zh-full" lang="zh-Hant">輪調提高技能多樣性，先訓練可避免錯誤變多。</span></td><td>Train in month 2, rotate in month 3. Check: four workers trained, defects do not rise.<span class="zh-full" lang="zh-Hant">第 2 個月訓練，第 3 個月輪調。檢查：四人完成訓練，不良品沒變多。</span></td></tr></tbody></table></div><details class="sayd"><summary>45-second script<span class="zh-full" lang="zh-Hant">45 秒講稿</span></summary><blockquote class="say">“Mr.B told us that difficult work brings him the same pay and the same treatment as everyone else. In Herzberg’s terms, recognition and growth are missing, and unfair supervision makes it worse. So we recommend an Employee of the Month with public criteria, chosen by HR, Mr.A and a worker together. That keeps out favoritism. His second complaint was boredom. The Job Characteristics Model calls this low skill variety. We suggest that four volunteers train on a second task first, and then rotate.”<span class="zh-full" lang="zh-Hant">「Mr.B 告訴我們，做難的工作，薪水和待遇都跟別人一樣。用 Herzberg 的話說，缺的是肯定和成長，主管不公平又讓情況更糟。所以我們建議每月最佳員工，標準公開，由 HR、Mr.A 和一位員工一起選，避免偏心。他的第二個抱怨是無聊，工作特性模型稱為技能多樣性低。我們建議四位自願者先學會第二項工作，再開始輪調。」</span></blockquote></details><h2 id="s2">5. Solution 2: Clear goals, two-way talk<span class="zh-full" lang="zh-Hant">5. 解法 2：清楚目標、雙向溝通</span></h2><p class="sub">“Do a better job next time” gives no direction. Nobody knows what to change or by when.<span class="zh-full" lang="zh-Hant">「下次做好一點」沒有方向，沒人知道要改什麼、什麼時候改好。</span></p><div class="tbl"><table><thead><tr><th scope="col">Framework<span class="zh-full" lang="zh-Hant">框架</span></th><th scope="col">Framework says<span class="zh-full" lang="zh-Hant">框架怎麼說</span></th><th scope="col">Reality at ABC<span class="zh-full" lang="zh-Hant">ABC 的實際情況</span></th><th scope="col">Gap<span class="zh-full" lang="zh-Hant">落差</span></th><th scope="col">Issue<span class="zh-full" lang="zh-Hant">問題</span></th></tr></thead><tbody><tr><th scope="row">Goal setting and communication<span class="zh-full" lang="zh-Hant">目標設定與溝通</span></th><td>Goals work when they are specific, have a time period, involve employees and come with feedback. Good communication checks that the receiver understood.<span class="zh-full" lang="zh-Hant">目標要具體、有期限、讓員工參與、有回饋才有效。好的溝通會確認對方聽懂。</span></td><td>Orders come without reasons. Workers misunderstand, make mistakes and miss deadlines.<span class="zh-full" lang="zh-Hant">命令不說原因。員工誤解、出錯、趕不上期限。</span></td><td>Reasons, participation and feedback are missing.<span class="zh-full" lang="zh-Hant">缺原因、參與和回饋。</span></td><td>Mr.A sees irresponsible workers. Part of what he sees is unclear communication.<span class="zh-full" lang="zh-Hant">Mr.A 看到的是不負責的員工，其中一部分其實是溝通不清。</span></td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th scope="col">Action<span class="zh-full" lang="zh-Hant">做法</span></th><th scope="col">Owner<span class="zh-full" lang="zh-Hant">負責人</span></th><th scope="col">Why it works<span class="zh-full" lang="zh-Hant">為什麼有效</span></th><th scope="col">Timing and check<span class="zh-full" lang="zh-Hant">時程與檢查</span></th></tr></thead><tbody><tr><th scope="row"><b>1. Set team targets together.</b> Two targets: fewer defects, more orders on time. Example: “Reduce production defects by 15% within 3 months.”<span class="zh-full" lang="zh-Hant">1. 一起訂團隊目標：減少不良品、更多訂單準時。例如「三個月內不良品減少 15%」。</span></th><td>Mr.A and the production team<span class="zh-full" lang="zh-Hant">Mr.A 和生產團隊</span></td><td>Specific goals give direction. People accept targets they helped set.<span class="zh-full" lang="zh-Hant">具體目標給方向，自己參與訂的目標比較願意接受。</span></td><td>Month 1. Check: targets agreed, progress reviewed every Friday.<span class="zh-full" lang="zh-Hant">第 1 個月。檢查：目標訂好，每週五看進度。</span></td></tr><tr><th scope="row"><b>2. Hold a 10-minute meeting before each shift.</b> Include a teach-back <span class="zh">覆述確認</span>.<span class="zh-full" lang="zh-Hant">2. 每班開工前開 10 分鐘會議，包含覆述確認。</span></th><td>Mr.A</td><td>It explains why, checks understanding and gives workers a voice.<span class="zh-full" lang="zh-Hant">說明原因、確認理解，也讓員工能說話。</span></td><td>Month 1. Check: meetings held, every idea answered within one week with a reason.<span class="zh-full" lang="zh-Hant">第 1 個月。檢查：會議有開，每個意見一週內回覆並說明原因。</span></td></tr></tbody></table></div><h3 id="meeting">The 10-minute meeting<span class="zh-full" lang="zh-Hant">10 分鐘會議</span></h3><div class="tbl"><table><thead><tr><th scope="col">Time<span class="zh-full" lang="zh-Hant">時間</span></th><th scope="col">What happens<span class="zh-full" lang="zh-Hant">做什麼</span></th><th scope="col">Problem it fixes<span class="zh-full" lang="zh-Hant">解決的問題</span></th></tr></thead><tbody><tr><th scope="row">2 min<span class="zh-full" lang="zh-Hant">2 分鐘</span></th><td>Yesterday’s result against the target<span class="zh-full" lang="zh-Hant">昨天的結果和目標比較</span></td><td>No feedback<span class="zh-full" lang="zh-Hant">沒有回饋</span></td></tr><tr><th scope="row">4 min<span class="zh-full" lang="zh-Hant">4 分鐘</span></th><td>Today’s job, why it matters, the deadline<span class="zh-full" lang="zh-Hant">今天的工作、為什麼重要、期限</span></td><td>Orders without reasons<span class="zh-full" lang="zh-Hant">命令不說原因</span></td></tr><tr><th scope="row">2 min<span class="zh-full" lang="zh-Hant">2 分鐘</span></th><td>Teach-back: one worker explains the task in their own words<span class="zh-full" lang="zh-Hant">覆述確認：一位員工用自己的話說明任務</span></td><td>Misunderstood tasks<span class="zh-full" lang="zh-Hant">誤解任務</span></td></tr><tr><th scope="row">2 min<span class="zh-full" lang="zh-Hant">2 分鐘</span></th><td>Questions and ideas<span class="zh-full" lang="zh-Hant">問題和意見</span></td><td>Few ideas<span class="zh-full" lang="zh-Hant">意見少</span></td></tr></tbody></table></div><p class="hint"><b>泰國脈絡</b><span>高權力距離下，員工不一定敢說「我沒聽懂」。teach-back 讓主管不用等員工開口，就能確認有沒有聽懂。這是推論，訪談沒有直接證據。</span></p><details class="sayd"><summary>30-second script<span class="zh-full" lang="zh-Hant">30 秒講稿</span></summary><blockquote class="say">“Mr.A says workers misunderstand tasks. Mr.B says nobody explains the reason. Put those together, and part of the responsibility problem is a communication problem. Goal-setting theory says goals should be specific, time-bound and set with the team. So we recommend two shared targets and a 10-minute meeting before each shift. One worker repeats the task in their own words before work starts.”<span class="zh-full" lang="zh-Hant">「Mr.A 說員工誤解任務，Mr.B 說沒人解釋原因。兩句放在一起，責任問題有一部分是溝通問題。目標設定理論說，目標要具體、有期限、和團隊一起訂。所以我們建議兩個共同目標，加上每班前的 10 分鐘會議。開工前由一位員工用自己的話說一遍任務。」</span></blockquote></details><h2 id="s3">6. Solution 3: Develop Mr.A<span class="zh-full" lang="zh-Hant">6. 解法 3：培養 Mr.A</span></h2><p class="sub">Mr.A’s comments suggest a Theory X view. He thinks workers avoid responsibility, so he controls them, and capable workers give up.<span class="zh-full" lang="zh-Hant">Mr.A 的話透露 Theory X 的看法。他認為員工逃避責任，所以管得緊，有能力的人就放棄了。</span></p><div class="tbl"><table><thead><tr><th scope="col">Framework<span class="zh-full" lang="zh-Hant">框架</span></th><th scope="col">Framework says<span class="zh-full" lang="zh-Hant">框架怎麼說</span></th><th scope="col">Reality at ABC<span class="zh-full" lang="zh-Hant">ABC 的實際情況</span></th><th scope="col">Gap<span class="zh-full" lang="zh-Hant">落差</span></th><th scope="col">Issue<span class="zh-full" lang="zh-Hant">問題</span></th></tr></thead><tbody><tr><th scope="row">EQ and attitude<span class="zh-full" lang="zh-Hant">EQ 與態度</span></th><td>Leaders with high EQ understand feelings (empathy <span class="zh">同理心</span>) and build good relationships (social expertise <span class="zh">社交能力</span>).<span class="zh-full" lang="zh-Hant">EQ 高的領導者懂別人的感受（同理心），也會建立關係（社交能力）。</span></td><td>Mr.B feels that his manager does not understand him and gives orders without reasons.<span class="zh-full" lang="zh-Hant">Mr.B 覺得主管不懂他，下命令又不說原因。</span></td><td>Empathy and social expertise look low.<span class="zh-full" lang="zh-Hant">同理心和社交能力看起來偏低。</span></td><td>Workers feel unheard, so they stop sharing ideas.<span class="zh-full" lang="zh-Hant">員工覺得沒人聽，就不再提意見。</span></td></tr><tr><th scope="row">Situational leadership<span class="zh-full" lang="zh-Hant">情境領導</span></th><td>No single style is best. Match it to the worker’s ability and willingness for each task.<span class="zh-full" lang="zh-Hant">沒有一種最好的風格，要看員工對每項任務的能力和意願。</span></td><td>Mr.B can do difficult tasks but has lost motivation. He is R3. Mr.A mostly gives orders, close to S1.<span class="zh-full" lang="zh-Hant">Mr.B 會做難的工作但失去動力，是 R3。Mr.A 多半下命令，接近 S1。</span></td><td>R3 needs S3 Supporting.<span class="zh-full" lang="zh-Hant">R3 需要 S3 支持型。</span></td><td>Mr.A’s style does not fit skilled workers.<span class="zh-full" lang="zh-Hant">Mr.A 的風格不適合有技術的員工。</span></td></tr></tbody></table></div><aside class="practice-prompt" hidden=""><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>Mr.B is R3 on his daily task. If he starts learning a new task in the rotation, does he stay R3?<span class="zh-full" lang="zh-Hant">Mr.B 在日常工作上是 R3。如果他輪調去學新工作，還是 R3 嗎？</span></p></aside><div class="tbl"><table><thead><tr><th scope="col">Action<span class="zh-full" lang="zh-Hant">做法</span></th><th scope="col">Owner<span class="zh-full" lang="zh-Hant">負責人</span></th><th scope="col">Why it works<span class="zh-full" lang="zh-Hant">為什麼有效</span></th><th scope="col">Timing and check<span class="zh-full" lang="zh-Hant">時程與檢查</span></th></tr></thead><tbody><tr><th scope="row"><b>1. Hold a monthly one-on-one.</b> 15 minutes per worker, three questions: What is going well? What makes your work hard? What can I do to help?<span class="zh-full" lang="zh-Hant">1. 每月一對一：每人 15 分鐘，三個問題。哪裡順利？哪裡困難？我能幫什麼？</span></th><td>Mr.A, coached by HR<span class="zh-full" lang="zh-Hant">Mr.A，由 HR 輔導</span></td><td>Listening first builds empathy. After a mistake, asking “What did you understand about the task?” in private builds patience.<span class="zh-full" lang="zh-Hant">先聽能培養同理心。出錯後私下問「你當時怎麼理解這個任務？」能練習耐心。</span></td><td>From month 1. Check: every worker met, survey in month 3.<span class="zh-full" lang="zh-Hant">第 1 個月起。檢查：每位員工都談過，第 3 個月做問卷。</span></td></tr><tr><th scope="row"><b>2. Use S3 Supporting with Mr.B.</b> Ask how he would do the job, let him choose the method, make him a mentor.<span class="zh-full" lang="zh-Hant">2. 對 Mr.B 用 S3 支持型：問他會怎麼做、讓他選方法、請他當 mentor。</span></th><td>Mr.A</td><td>He has the skill. He needs to feel trusted and heard.<span class="zh-full" lang="zh-Hant">他有能力，需要的是被信任、被聽見。</span></td><td>From month 1, mentor in month 2. Check: Mr.B’s view in the one-on-one.<span class="zh-full" lang="zh-Hant">第 1 個月起，第 2 個月當 mentor。檢查：一對一時問 Mr.B 的感受。</span></td></tr></tbody></table></div><h3 id="styles">Which style for which worker?<span class="zh-full" lang="zh-Hant">哪種員工用哪種風格？</span></h3><div class="tbl"><table><thead><tr><th scope="col">Worker<span class="zh-full" lang="zh-Hant">員工</span></th><th scope="col">Readiness<span class="zh-full" lang="zh-Hant">準備度</span></th><th scope="col">Style<span class="zh-full" lang="zh-Hant">風格</span></th><th scope="col">What Mr.A does<span class="zh-full" lang="zh-Hant">Mr.A 怎麼做</span></th></tr></thead><tbody><tr><th scope="row">Skilled but has lost motivation (Mr.B)<span class="zh-full" lang="zh-Hant">有能力、失去動力（Mr.B）</span></th><td>R3</td><td>S3 Supporting<span class="zh-full" lang="zh-Hant">S3 支持型</span></td><td>Listens, shares decisions, encourages<span class="zh-full" lang="zh-Hant">傾聽、一起決定、鼓勵</span></td></tr><tr><th scope="row">Misunderstands the task, willing to learn<span class="zh-full" lang="zh-Hant">誤解任務、願意學</span></th><td>R2</td><td>S2 Coaching<span class="zh-full" lang="zh-Hant">S2 教練型</span></td><td>Shows how, explains why, checks understanding<span class="zh-full" lang="zh-Hant">示範、說明原因、確認理解</span></td></tr><tr><th scope="row">Misunderstands the task, unwilling<span class="zh-full" lang="zh-Hant">誤解任務、不願意</span></th><td>R1</td><td>S1 Directing<span class="zh-full" lang="zh-Hant">S1 指導型</span></td><td>Gives clear steps and follows up closely, then moves to S2<span class="zh-full" lang="zh-Hant">給清楚步驟、密切追蹤，再轉到 S2</span></td></tr></tbody></table></div><details class="sayd"><summary>45-second script<span class="zh-full" lang="zh-Hant">45 秒講稿</span></summary><blockquote class="say">“Mr.A believes workers avoid responsibility, so he gives orders and reminders. That is a Theory X view. But Mr.B handles difficult tasks. He is able but has lost motivation, so he is R3. He needs S3 Supporting, and what he gets is close to S1. We recommend that Mr.A asks Mr.B how he would do the job, lets him choose the method and makes him a mentor. We also recommend a 15-minute one-on-one with each worker every month. Three questions, and Mr.A listens first.”<span class="zh-full" lang="zh-Hant">「Mr.A 認為員工逃避責任，所以一直下命令和提醒，這是 Theory X 的看法。但 Mr.B 能處理難的工作，他有能力、只是失去動力，所以是 R3。他需要 S3 支持型，得到的卻接近 S1。我們建議 Mr.A 問 Mr.B 會怎麼做、讓他選方法、請他當 mentor。也建議每月和每位員工一對一 15 分鐘，三個問題，Mr.A 先聽。」</span></blockquote></details><h2 id="plan">7. Three-month action plan<span class="zh-full" lang="zh-Hant">7. 三個月行動計畫</span></h2><p class="sub">Meetings and conversations cost little, so they come first. Rewards and rotation follow.<span class="zh-full" lang="zh-Hant">會議和談話花費少，所以先做。獎勵和輪調在後。</span></p><div class="tbl"><table><thead><tr><th scope="col">When<span class="zh-full" lang="zh-Hant">時間</span></th><th scope="col">Action<span class="zh-full" lang="zh-Hant">做法</span></th><th scope="col">Who<span class="zh-full" lang="zh-Hant">負責人</span></th><th scope="col">Measure<span class="zh-full" lang="zh-Hant">衡量</span></th></tr></thead><tbody><tr><th scope="row">Month 1<span class="zh-full" lang="zh-Hant">第 1 個月</span></th><td>Set team targets. Start shift meetings and one-on-ones.<span class="zh-full" lang="zh-Hant">訂團隊目標，開始班前會議和一對一。</span></td><td>Mr.A, HR<span class="zh-full" lang="zh-Hant">Mr.A、HR</span></td><td>Targets agreed, meetings held<span class="zh-full" lang="zh-Hant">目標訂好，會議有開</span></td></tr><tr><th scope="row">Month 2<span class="zh-full" lang="zh-Hant">第 2 個月</span></th><td>First Employee of the Month. Train four volunteers.<span class="zh-full" lang="zh-Hant">第一次每月最佳員工，訓練四位自願者。</span></td><td>HR, Mr.A, worker representative<span class="zh-full" lang="zh-Hant">HR、Mr.A、員工代表</span></td><td>Criteria published, four workers trained<span class="zh-full" lang="zh-Hant">標準公布，四人完成訓練</span></td></tr><tr><th scope="row">Month 3<span class="zh-full" lang="zh-Hant">第 3 個月</span></th><td>Start job rotation. Run an employee survey.<span class="zh-full" lang="zh-Hant">開始輪調，做員工問卷。</span></td><td>HR, Mr.A<span class="zh-full" lang="zh-Hant">HR、Mr.A</span></td><td>Defects, on-time orders, job satisfaction<span class="zh-full" lang="zh-Hant">不良品、準時訂單、工作滿意度</span></td></tr></tbody></table></div><p>If the plan works, ABC should see four changes:<span class="zh-full" lang="zh-Hant">計畫有效的話，ABC 應該看到四個改變：</span></p><div class="tbl"><table><thead><tr><th scope="col">Result<span class="zh-full" lang="zh-Hant">成果</span></th><th scope="col">What ABC would see<span class="zh-full" lang="zh-Hant">ABC 會看到什麼</span></th></tr></thead><tbody><tr><th scope="row">Job satisfaction<span class="zh-full" lang="zh-Hant">工作滿意度</span></th><td>Employees feel happier with their jobs<span class="zh-full" lang="zh-Hant">員工對工作更滿意</span></td></tr><tr><th scope="row">Job involvement<span class="zh-full" lang="zh-Hant">工作投入</span></th><td>Employees take more interest in their work<span class="zh-full" lang="zh-Hant">員工對工作更有興趣</span></td></tr><tr><th scope="row">Organizational commitment<span class="zh-full" lang="zh-Hant">組織承諾</span></th><td>Employees feel more loyal to the company<span class="zh-full" lang="zh-Hant">員工對公司更忠誠</span></td></tr><tr><th scope="row">Organizational citizenship behavior<span class="zh-full" lang="zh-Hant">組織公民行為</span></th><td>Employees help others beyond their job description<span class="zh-full" lang="zh-Hant">員工願意做職務以外的幫忙</span></td></tr></tbody></table></div><h2 id="evidence">8. What the evidence supports<span class="zh-full" lang="zh-Hant">8. 證據界線</span></h2><p class="sub">The analysis rests on one manager and one worker. Say so before someone asks.<span class="zh-full" lang="zh-Hant">分析只靠一位主管和一位員工，在別人問之前先說。</span></p><div class="tbl"><table><thead><tr><th scope="col">We know<span class="zh-full" lang="zh-Hant">知道</span></th><th scope="col">We infer<span class="zh-full" lang="zh-Hant">推論</span></th><th scope="col">We cannot conclude<span class="zh-full" lang="zh-Hant">不能下結論</span></th></tr></thead><tbody><tr><th scope="row">Mr.B feels unrecognized and bored<span class="zh-full" lang="zh-Hant">Mr.B 覺得沒被肯定、無聊</span></th><td>Other production workers may feel the same<span class="zh-full" lang="zh-Hant">其他生產員工可能也這樣</span></td><td>That most workers are R3<span class="zh-full" lang="zh-Hant">多數員工都是 R3</span></td></tr><tr><th scope="row">Mr.A says workers avoid responsibility<span class="zh-full" lang="zh-Hant">Mr.A 說員工逃避責任</span></th><td>He holds a Theory X view<span class="zh-full" lang="zh-Hant">他抱持 Theory X 的看法</span></td><td>That workers are lazy<span class="zh-full" lang="zh-Hant">員工很懶</span></td></tr><tr><th scope="row">Mr.A complains about deadlines and efficiency<span class="zh-full" lang="zh-Hant">Mr.A 抱怨期限和效率</span></th><td>He may have Type A tendencies<span class="zh-full" lang="zh-Hant">他可能有 Type A 傾向</span></td><td>That he is Type A, unless the interview shows impatience or aggressiveness<span class="zh-full" lang="zh-Hant">他就是 Type A，除非訪談看得出沒耐心或強勢</span></td></tr><tr><th scope="row">Mr.B says the manager has favorites<span class="zh-full" lang="zh-Hant">Mr.B 說主管偏心</span></th><td>Rewards feel unfair<span class="zh-full" lang="zh-Hant">獎勵讓人覺得不公平</span></td><td>That rewards are unfair. HR must explain how they are decided.<span class="zh-full" lang="zh-Hant">獎勵真的不公平，要 HR 說明怎麼決定</span></td></tr></tbody></table></div><h2 id="summary">9. Executive summary<span class="zh-full" lang="zh-Hant">9. 執行摘要</span></h2><p>ABC Company has made industrial parts for more than 15 years and has 50 employees. We interviewed a manager, a production employee and HR to understand why production is often late and employees seem unmotivated.<span class="zh-full" lang="zh-Hant">ABC Company 製造工業零件超過 15 年，有 50 名員工。我們訪談一位主管、一位生產員工和 HR，想了解為什麼生產常延誤、員工看起來沒動力。</span></p><p>The manager believes employees lack responsibility. The employee describes a lack of recognition, unfair treatment, repetitive work and orders without explanation. We conclude that ineffective leadership, unclear communication and weak motivation systems are behind the problem.<span class="zh-full" lang="zh-Hant">主管認為員工不負責。員工說的是沒被肯定、不公平、工作重複、命令不說原因。我們的結論是，問題背後是領導無效、溝通不清、激勵制度太弱。</span></p><p>We recommend three connected solutions. First, fair rewards and better job design. Second, clear goals and two-way communication. Third, leadership development for Mr.A. The plan takes three months. Success is measured by defects (target: 15% lower), on-time delivery, job satisfaction and turnover. Because we interviewed few people, we suggest a short employee survey to confirm the findings.<span class="zh-full" lang="zh-Hant">我們建議三個互相搭配的解法：一、公平獎勵與更好的工作設計；二、清楚目標與雙向溝通；三、培養 Mr.A 的領導力。計畫為期三個月，以不良品（目標減少 15%）、準時交貨、工作滿意度和離職率衡量。因為訪談人數少，建議再做簡短的員工問卷確認。</span></p><h2 id="traps">10. Do not mix these up<span class="zh-full" lang="zh-Hant">10. 常見錯誤</span></h2><div class="traps"><div><s>A bonus is a Herzberg motivator.<span class="zh-full" lang="zh-Hant">獎金是 Herzberg 的激勵因子。</span></s><p>Pay is a hygiene factor. Recognition, responsibility and growth are motivators.<span class="zh-full" lang="zh-Hant">薪酬是保健因子。肯定、責任、成長才是激勵因子。</span></p></div><div><s>All the workers are R3.<span class="zh-full" lang="zh-Hant">所有員工都是 R3。</span></s><p>Readiness is judged by person and by task. Only Mr.B’s daily task has evidence for R3.<span class="zh-full" lang="zh-Hant">準備度要看人也看任務，只有 Mr.B 的日常工作有 R3 的證據。</span></p></div><div><s>Theory X describes the workers.<span class="zh-full" lang="zh-Hant">Theory X 是在說員工。</span></s><p>It describes what the manager assumes about workers.<span class="zh-full" lang="zh-Hant">它說的是主管對員工的假設。</span></p></div><div><s>Rotation fixes boredom right away.<span class="zh-full" lang="zh-Hant">輪調馬上能解決無聊。</span></s><p>Workers already make mistakes. Without training first, defects may rise.<span class="zh-full" lang="zh-Hant">員工本來就會出錯，不先訓練，不良品可能更多。</span></p></div><div><s>Empathy and social expertise are the same.<span class="zh-full" lang="zh-Hant">同理心和社交能力一樣。</span></s><p>Empathy is understanding how Mr.B feels. Social expertise is building a good relationship with him.<span class="zh-full" lang="zh-Hant">同理心是懂 Mr.B 的感受，社交能力是和他建立好關係。</span></p></div></div><h2 id="coldcall">11. Cold call practice<span class="zh-full" lang="zh-Hant">11. 課堂問答練習</span></h2><p class="sub">Questions the audience may ask after the presentation.<span class="zh-full" lang="zh-Hant">報告後可能被問的問題。</span></p><div class="qa-tools"><button id="qaAll" type="button">Show all answers</button></div><div class="qa"><details><summary>What is the main problem at ABC?<span class="zh-full" lang="zh-Hant">ABC 的主要問題是什麼？</span></summary><p>Leadership and motivation systems. For example, orders come without reasons and difficult work gets no recognition, so workers do the minimum.<span class="zh-full" lang="zh-Hant">領導和激勵制度。例如命令不說原因，做難的工作也沒被肯定，所以員工只做最低限度。</span></p></details><details><summary>How do you stop Employee of the Month from becoming favoritism?<span class="zh-full" lang="zh-Hant">怎麼避免每月最佳員工變成偏心？</span></summary><p>Use public criteria and a shared decision. For example, score each worker out of 100: quality 35, on-time work 25, difficult jobs 20, helping others and ideas 20. Most points come from production records.<span class="zh-full" lang="zh-Hant">標準公開、共同決定。例如每人滿分 100：品質 35、準時 25、困難工作 20、幫助別人和意見 20，多數分數來自生產紀錄。</span></p></details><details><summary>What if rotation causes more mistakes?<span class="zh-full" lang="zh-Hant">輪調造成更多錯誤怎麼辦？</span></summary><p>Set a test. A worker makes 20 parts with no defects before switching tasks.<span class="zh-full" lang="zh-Hant">設門檻。員工先做出 20 個零不良的零件，才能換工作。</span></p></details><details><summary>What if workers still misunderstand the task?<span class="zh-full" lang="zh-Hant">員工還是誤解任務怎麼辦？</span></summary><p>Make a one-page job card with the steps and photos of a good part and a bad part.<span class="zh-full" lang="zh-Hant">做一頁工作說明卡，寫步驟，附合格品和不良品的照片。</span></p></details><details><summary>What if a worker still does not perform?<span class="zh-full" lang="zh-Hant">員工還是表現不好怎麼辦？</span></summary><p>Keep the standard. After two missed deadlines in a month, Mr.A meets the worker in private and they agree on a written plan.<span class="zh-full" lang="zh-Hant">維持標準。一個月兩次趕不上期限，Mr.A 就私下約談，一起訂書面計畫。</span></p></details><details><summary>Why S3 for Mr.B instead of S2?<span class="zh-full" lang="zh-Hant">為什麼 Mr.B 用 S3 而不是 S2？</span></summary><p>S2 is for people who cannot do the task yet. Mr.B already does difficult tasks, so he needs support and a say in how to do the job.<span class="zh-full" lang="zh-Hant">S2 給還不會做的人。Mr.B 已經會做難的工作，他需要的是支持，還有對做法的發言權。</span></p></details><details><summary>Why not just raise pay?<span class="zh-full" lang="zh-Hant">為什麼不直接加薪？</span></summary><p>Pay is a hygiene factor. It can reduce dissatisfaction, but Mr.B would still be bored and unheard. We add a team bonus and focus on recognition and job design.<span class="zh-full" lang="zh-Hant">薪水是保健因子，能減少不滿，但 Mr.B 還是會無聊、沒人聽。我們加上團隊獎金，重點放在肯定和工作設計。</span></p></details><details><summary>You interviewed only one worker. Is that enough?<span class="zh-full" lang="zh-Hant">只訪談一位員工，夠嗎？</span></summary><p>It is enough to find likely issues. The HR interview and the employee survey in month 3 help confirm them.<span class="zh-full" lang="zh-Hant">足夠找出可能的問題。HR 訪談和第 3 個月的員工問卷能幫忙確認。</span></p></details></div><aside class="practice-prompt" hidden=""><strong>Pause &amp; think<span class="zh-full" lang="zh-Hant">暫停，想一想</span></strong><p>In the 20-minute version, three solutions share 8 minutes. Which one recommendation would you explain in most detail, and why?<span class="zh-full" lang="zh-Hant">20 分鐘的版本裡，三個解法共用 8 分鐘。你會把哪一個做法講得最仔細？為什麼？</span></p></aside><h2 id="templates">12. Answer templates<span class="zh-full" lang="zh-Hant">12. 答題模板</span></h2><div class="pair"><div><b>Opening a consulting presentation<span class="zh-full" lang="zh-Hant">顧問報告的開場</span></b><p>“We spoke to two people at [company]. [Manager] said [view 1]. [Employee] said [view 2]. Both describe [symptom]. Today we explain why, and what to do about it.”<span class="zh-full" lang="zh-Hant">「我們訪問了［公司］的兩個人。［主管］說［看法 1］，［員工］說［看法 2］。兩人講的都是［症狀］。今天我們說明原因和解法。」</span></p></div><div><b>From clip to recommendation<span class="zh-full" lang="zh-Hant">從影片接到建議</span></b><p>“You just heard [clip]. [Framework] says [what should happen]. At [company], [reality]. The gap is [gap], so the issue is [issue]. We recommend [action], led by [owner], by [time].”<span class="zh-full" lang="zh-Hant">「剛才聽到［片段］。［框架］說［應該怎樣］。在［公司］，［實際情況］。落差是［落差］，所以問題是［問題］。我們建議由［負責人］在［時間］前做［做法］。」</span></p></div></div><div class="pair"><div><b>Answering a hard question<span class="zh-full" lang="zh-Hant">回答難題</span></b><p>“Our evidence shows [what we know]. We infer [inference], but we cannot conclude [limit]. To check, we would [method].”<span class="zh-full" lang="zh-Hant">「我們的證據顯示［已知］，我們推論［推論］，但不能下結論說［界線］。要確認的話，我們會［方法］。」</span></p></div><div><b>Closing<span class="zh-full" lang="zh-Hant">收尾</span></b><p>“The problem at [company] is [root cause]. In three months, [action 1], [action 2] and [action 3] can start to change it. We would know it worked if [measure].”<span class="zh-full" lang="zh-Hant">「［公司］的問題是［根本原因］。三個月內，［做法 1］、［做法 2］、［做法 3］可以開始改變它。如果［指標］改善，就代表有效。」</span></p></div></div><p class="note-small source">Source: team interviews at ABC Company and course frameworks from Sessions 2 to 9.<span class="zh-full" lang="zh-Hant">來源：小組在 ABC Company 的訪談，以及第 2 到 9 堂的課程框架。</span></p></article></main></div><script>
+window.MgmtZh = {"Classify": "分類", "Next": "下一題", "Which element is this?": "這是哪一個要素？", "Read the example, then choose the culture element it shows.": "閱讀例子，選出它呈現的文化要素。", "Which responsibility layer?": "屬於哪一層責任？", "Place each action in the responsibility pyramid.": "把每個行動放進責任金字塔。", "Values": "價值", "Heroes": "英雄", "Traditions and symbols": "傳統與象徵", "Rites and rituals": "儀式與例行儀式", "Ceremonies": "典禮", "Stories": "故事", "Economic": "經濟責任", "Legal": "法律責任", "Ethical": "倫理責任", "Discretionary": "自發性責任", "A framed list in the lobby says “Customer First, Integrity, Teamwork.”": "大廳掛著一份清單：「顧客優先、誠信、團隊合作」。", "These are stated core values; whether they are real depends on the five checks.": "這是明列的核心價值；是否真實要看五項檢查。", "A story needs a person, a problem and a result; this is a list.": "故事需要人物、問題與結果；這只是一份清單。", "A tradition or symbol is a lasting item like a song; this is a value statement.": "傳統或象徵是像歌曲一樣長久的事物；這是價值聲明。", "Every new hire spends day one with a buddy and hears how the company started.": "每位新人第一天由夥伴帶領，並聽公司創立的經過。", "A ceremony honors people; this marks one person's entry.": "典禮是表揚人；這是標記某個人的加入。", "Induction is a rite of passage: it turns an outsider into an insider.": "入職是通過儀式：讓外人變成自己人。", "The buddy may become a role model, but the event itself is a rite.": "夥伴可能成為榜樣，但這個活動本身是通過儀式。", "Staff keep retelling how the founder drove all night to deliver an urgent order.": "員工一再轉述創辦人連夜開車送急件的事。", "A narrative passed between staff that carries a value: a story.": "在員工之間流傳、承載價值的敘事：故事。", "The story carries a value, but the retelling itself is a story.": "故事承載價值，但轉述本身就是故事。", "Nobody is being honored at an event.": "沒有人在活動中被表揚。", "Each Monday every team starts with ten minutes on customer complaints.": "每週一各團隊先花十分鐘討論客訴。", "A regular way of working is a ritual.": "固定的工作方式就是例行儀式。", "A ceremony is a major event that honors people.": "典禮是表揚人的重大活動。", "A tradition like a song lasts; a weekly meeting habit is a ritual.": "像歌曲一樣的傳統會長久存在；每週開會的習慣是例行儀式。", "An annual night honors the team of the year in front of the whole company.": "每年一晚在全公司面前表揚年度團隊。", "Rites mark one person's moment; this honors people publicly.": "通過儀式標記個人時刻；這是公開表揚。", "A major event honoring people is a ceremony or celebration.": "表揚人的重大活動就是典禮或慶祝活動。", "The award reflects values, but the event is a ceremony.": "獎項反映價值，但這個活動是典禮。", "Everyone points to a senior engineer as “the way we should work.”": "大家都把一位資深工程師當成「我們該有的工作方式」。", "A person who models the values and sets the standard is a hero.": "示範價值、設定標準的人就是英雄。", "People may tell stories about her, but she is a hero.": "大家可能會講她的故事，但她本身是英雄。", "She embodies values; she is not a value statement.": "她體現價值，但不是價值聲明。", "The company song is sung at every anniversary.": "每次週年慶都會唱公司歌。", "A company song is a classic tradition and symbol.": "公司歌曲是傳統與象徵的典型例子。", "A rite marks one person's moment, not a lasting song.": "通過儀式標記個人時刻，不是長久的歌曲。", "The anniversary may be a ceremony, but the song is a tradition.": "週年慶可能是典禮，但歌曲是傳統。", "Keeping the company profitable so it can pay staff and invest.": "讓公司保持獲利，才能支付員工並投資。", "Being profitable is the foundation layer.": "獲利是基礎層。", "Profit is not mainly a moral duty here; it is the base.": "這裡的獲利主要不是道德義務，而是基礎。", "Discretionary means voluntary giving to the community.": "自發性責任是自願回饋社區。", "Following medical-device regulations on labeling.": "遵守醫療器材的標示法規。", "Obeying the law is the legal layer.": "遵守法律屬於法律層。", "It may also be right, but it is required by law.": "這也許也是對的事，但它是法律要求。", "It is a rule to follow, not a profit goal.": "這是要遵守的規定，不是獲利目標。", "Refusing to sell a legal product known to harm patients.": "拒絕販售合法但已知會傷害病人的產品。", "The law allows the sale, so this goes beyond legal.": "法律允許販售，所以這超出法律層。", "Doing what is right and avoiding harm beyond the law is ethical.": "在法律之外做對的事、避免傷害，屬於倫理層。", "It is about avoiding harm, not voluntary giving.": "重點是避免傷害，不是自願回饋。", "Funding a free health clinic in the local community.": "在在地社區資助免費診所。", "Avoiding harm is ethical; this is voluntary giving.": "避免傷害屬於倫理；這是自願回饋。", "Contributing resources to the community is discretionary.": "提供資源給社區屬於自發性責任。", "It costs money rather than earning it.": "這是花錢而不是賺錢。", "Try it": "試試看", "Read the follower, then pick the style": "先看部屬，再選風格", "Choose the follower's ability and willingness for one specific task.": "選出部屬在某項特定任務上的能力和意願。", "Ability": "能力", "Willingness": "意願", "Low": "低", "High": "高", "Low or insecure": "低或沒信心", "High or confident": "高或有信心", "Pick one option in each row.": "每一列各選一個。", "R1: unable and unwilling, or insecure": "R1：沒能力也沒意願，或沒信心", "Use S1 Directing: high task, low support": "用 S1 指導型：高任務、低支持", "Tell them what to do, how and when. Check that they understand. Give regular feedback.": "告訴他做什麼、怎麼做、何時完成。確認他聽懂，定期回饋。", "R2: unable but willing, or confident": "R2：沒能力但有意願，或有信心", "Use S2 Coaching: high task, high support": "用 S2 教練型：高任務、高支持", "Teach the task and explain why it matters. Set standards and deadlines. Show confidence in them.": "教他任務並說明為什麼重要。訂標準和期限，表達對他的信心。", "R3: able but unwilling, or insecure": "R3：有能力但沒意願，或沒信心", "Use S3 Supporting: low task, high support": "用 S3 支持型：低任務、高支持", "Do not re-teach the task. Share ideas, solve problems together and help them feel responsible.": "不用再教任務。交換想法、一起解決問題，讓他覺得自己負責。", "R4: able and willing, or confident": "R4：有能力也有意願，或有信心", "Use S4 Delegating: low task, low support": "用 S4 授權型：低任務、低支持", "Agree on goals and a follow-up plan. Step in only if they cannot solve a problem.": "講好目標和追蹤計畫。只在他解決不了問題時介入。", "Which style fits?": "哪種風格適合？", "Read each scenario, then choose the style.": "讀每個情境，選出風格。", "Which leadership behavior?": "這是哪種領導行為？", "Choose the transactional or transformational behavior shown.": "選出它呈現的交易型或轉換型行為。", "1. A new secretary makes many personal calls, is always late with reports and complains of being overloaded.": "1. 新秘書常打私人電話、報告總是遲交，被問時還抱怨工作太多。", "S1 Directing": "S1 指導型", "S2 Coaching": "S2 教練型", "S3 Supporting": "S3 支持型", "R1: late reports show low ability on this job, and the calls and complaints show low willingness. Set clear tasks, deadlines and checks.": "R1：遲交報告代表這份工作的能力低，私人電話和抱怨代表意願低。給清楚的任務、期限和檢查。", "Coaching fits someone willing but not yet able. She shows little willingness.": "教練型適合有意願但還不會的人，她看起來沒什麼意願。", "Supporting assumes she can already do the work. Her late reports say otherwise.": "支持型假設她已經會做，但遲交的報告說明不是這樣。", "2. Your assistant always finishes on time and solves problems well. His current deadline is near.": "2. 你的助理總是準時完成、很會解決問題。目前的期限快到了。", "S4 Delegating": "S4 授權型", "He does not need teaching. He is able and willing.": "他不需要教，他有能力也有意願。", "He is not insecure or unwilling, so extra support is not needed.": "他沒有不安或沒意願，不需要額外支持。", "R4: proven and reliable. Let him finish. Do not step in just because the deadline is close.": "R4：可靠又有能力。讓他完成，不要因為期限快到就插手。", "3. A new employee is excited about learning Dreamweaver, but you are unsure of his computer skills.": "3. 新員工很興奮要學 Dreamweaver，但你不確定他的電腦能力。", "He is excited, so he is willing. On the class scale that is R2. (Blanchard’s later SLII model would call him D1 and use S1.)": "他很興奮，代表有意願，在課堂的尺度上是 R2。（Blanchard 後來的 SLII 模型會說他是 D1、用 S1。）", "R2: willing, but skills are unknown. Teach the steps and keep up his enthusiasm.": "R2：有意願但能力未知。教他步驟，維持他的熱情。", "You are unsure of his skills, so he is not yet able.": "你不確定他的能力，所以他還不算有能力。", "4. An assistant who uses a database well says a project may be a little late. He is working on a new design to make the report more useful.": "4. 一位很會用資料庫的助理說專案可能會稍微延遲，因為他在做新的設計，讓報告更有用。", "Taking control would punish useful initiative from a proven performer.": "接手掌控等於懲罰一位可靠員工的好主動。", "Some answer keys say S3: talk with him about the delay. Either way, do not take over the task.": "有些答案寫 S3：和他談延遲的事。無論哪種，都不要接手這項任務。", "R4: proven skill and initiative. Let him continue and agree on a new date.": "R4：能力已證明、又主動。讓他繼續，約一個新日期。", "5. A slow customer service team has improved over the past month under close monitoring and strict deadlines. What next?": "5. 表現一直很慢的客服團隊，在緊盯和嚴格期限下，過去一個月有進步。下一步？", "Stay with S1": "維持 S1", "Move to S2": "改用 S2", "Jump to S4": "直接跳到 S4", "Close monitoring worked, but staying there ignores their progress.": "緊盯有效，但一直維持就忽略了他們的進步。", "Readiness is rising from R1 toward R2. Keep the deadlines, and add praise, reasons and two-way talk.": "準備度正從 R1 往 R2 上升。期限照舊，加上稱讚、說明理由和雙向溝通。", "One good month is not enough. Move one step at a time.": "好一個月還不夠，一次只走一步。", "6. Your excellent copy editor, a friend, is much slower than usual on a project with a key deadline. Friendly support has not helped.": "6. 你那位很優秀、交情也好的編輯，這次專案比平常慢很多，關鍵期限快到了。友善的支持沒用。", "Keep S3": "維持 S3", "Step back to S2": "退回 S2", "Move to S4": "改用 S4", "Being friendly is not the same as S3, which also means finding the cause and solving problems together. But support has already been tried and the deadline is close.": "友善不等於 S3；真正的 S3 還要找出原因、一起解決問題。但支持已經試過，期限又近。", "She was R4, but on this project her work has slowed, so she is now closer to R3. Support has not worked and time is short, so step back one more style: agree on steps and check-in dates, and stay supportive. If the real cause is a skill gap on this project, S2 still fits.": "她原本是 R4，但這個專案表現下滑，現在比較接近 R3。支持沒用、時間又緊，所以再退一步：一起訂步驟和檢查日期，同時保持支持。就算原因其實是她不熟這個專案，S2 一樣適合。", "She was R4 before, but readiness is judged on her current work. Less involvement would leave a late project unmanaged.": "她以前是 R4，但準備度要看她現在的表現。更少介入會讓落後的專案沒人管。", "A sales manager pays a bonus to everyone who hits the monthly target.": "業務經理發獎金給每位達成月目標的人。", "Contingent reward": "依績效給獎勵", "Individualized consideration": "個別關懷", "Management by exception, active": "主動式例外管理", "A reward for an agreed result.": "為約定的成果給獎勵。", "Individualized consideration develops each person. This is the same deal for everyone.": "個別關懷是培養每個人；這是對所有人一樣的交換。", "Nothing here is about watching for mistakes.": "這裡沒有在盯錯誤。", "A supervisor checks every report for errors and corrects them right away.": "主管檢查每份報告的錯誤，並馬上更正。", "Management by exception, passive": "被動式例外管理", "Intellectual stimulation": "智力啟發", "Watching closely and tracking mistakes.": "密切監看、追蹤錯誤。", "Passive means waiting until someone reports a problem. This supervisor goes looking for it.": "被動是等人來報告問題；這位主管是主動去找。", "Correcting errors is not helping people think in new ways.": "更正錯誤不是在幫人用新方式思考。", "A manager steps in only after a customer complains.": "經理只在客戶抱怨後才介入。", "Laissez-faire": "放任", "Active means watching for problems before anyone complains.": "主動是在有人抱怨前就盯著問題。", "Waits to be told, then intervenes.": "等人通報，再介入。", "Laissez-faire avoids acting at all. This manager does act, but only after a problem.": "放任是完全不採取行動；這位經理有行動，只是等問題出現後。", "A director asks the team to find a new way to fix an old delivery problem, and lets them test it.": "主管請團隊想新辦法解決一個老的交貨問題，並讓他們試。", "Inspirational motivation": "激勵鼓舞", "Helping people look at old problems in new ways.": "幫人用新方式看舊問題。", "Inspirational motivation is about a vision of the future.": "激勵鼓舞是關於未來的願景。", "No reward is offered here.": "這裡沒有提供獎勵。", "A CEO describes a future where every hospital trusts the company first.": "執行長描繪一個每家醫院都最信任公司的未來。", "Idealized influence": "理想化影響", "Creating an attractive vision.": "提出吸引人的願景。", "Idealized influence is about modeling behavior, not describing the future.": "理想化影響是以身作則，不是描繪未來。", "This is a message to everyone, not attention to one person’s needs.": "這是對所有人的訊息，不是關注某個人的需要。", "A leader follows the same safety rules she asks of everyone, even when it costs her time.": "領導者遵守她要求大家遵守的安全規定，即使要多花時間。", "Modeling the behavior she wants from others.": "做出她希望別人做的行為。", "She is not checking others for mistakes. She is setting the example.": "她不是在檢查別人的錯，而是在做示範。", "No vision is described. The point is her own behavior.": "這裡沒有談願景，重點是她自己的行為。", "A manager meets each team member monthly to plan their growth.": "經理每月和每位成員談他們的成長計畫。", "Focus on each person’s needs, with a coaching approach.": "關注每個人的需要，用教練方式帶。", "No reward is tied to a result.": "沒有和成果掛鉤的獎勵。", "The focus is each person’s development, not a problem to solve.": "重點是每個人的發展，不是要解決的問題。", "Hide all answers": "隱藏所有答案", "Show all answers": "顯示所有答案", "Which framework fits?": "哪個框架適合？", "Read each symptom from the case, then choose the framework that explains it best.": "讀個案裡的每個症狀，選出最能解釋它的框架。", "Staff are paid well and work in modern branches, yet talented people keep leaving.": "員工薪水好、分行新，優秀的人卻一直離開。", "Herzberg": "赫茲伯格雙因子", "Bases of power": "權力基礎", "Situational leadership": "情境領導", "Pay and environment are hygiene factors. The missing motivators explain why people leave.": "薪資和環境是保健因子，缺少激勵因子才是人離開的原因。", "Power explains how a leader influences people, not why good pay fails to keep them.": "權力說明領導者怎麼影響人，不說明為什麼好薪水留不住人。", "Situational leadership is about one manager and one follower’s readiness.": "情境領導談的是一位主管和一位部屬的準備度。", "A senior officer is told every step of work he already does well.": "一位資深專員連自己做得很好的工作，每一步都被告知怎麼做。", "Culture development": "文化發展", "Culture is about shared values across the bank, not one manager’s style with one person.": "文化談的是全行共同的價值，不是一位主管對一個人的風格。", "Herzberg explains satisfaction, not which leadership style to use.": "Herzberg 解釋滿意度，不說明該用哪種領導風格。", "An R4 employee is getting S1. The style does not match readiness.": "R4 的員工被用 S1 對待，風格和準備度不配。", "The CEO has a vision but has never told anyone.": "CEO 有願景，卻從沒告訴任何人。", "Transformational leadership": "轉換型領導", "Communication breakdown only": "只是溝通斷裂", "Situational leadership matches styles to followers. It does not cover vision.": "情境領導是依部屬配風格，不涵蓋願景。", "Inspirational motivation is missing: an attractive vision has to be shared.": "缺的是激勵鼓舞：吸引人的願景必須說出來。", "Communication explains part of it, but the question is about how she leads. Use the four I’s.": "溝通能解釋一部分，但題目問的是她怎麼領導，要用四個 I。", "Customers are ignored, complaints get a form letter, and only a chosen few get training.": "顧客被晾著，投訴只換來制式信，只有少數人能受訓。", "Ethical culture": "倫理文化", "This happens across the bank, not between one manager and one follower.": "這發生在全行，不是一位主管和一位部屬之間。", "No shared values and unfair treatment of customers and staff: an ethical culture problem.": "沒有共同價值，對顧客和員工都不公平，這是倫理文化的問題。", "Power may be part of it, but the core problem is what the culture values.": "權力可能有關，但核心問題在於文化重視什麼。", "Staff obey the CEO’s rules but do not care about her goals.": "員工遵守 CEO 的規定，卻不在乎她的目標。", "Herzberg explains motivation at work, not compliance with a leader.": "Herzberg 解釋工作動機，不解釋對領導者的服從。", "This is about the CEO and the whole bank, not one follower’s readiness.": "這是 CEO 和整家銀行的問題，不是某位部屬的準備度。", "Legitimate power gets compliance. Commitment needs expert and referent power.": "法定權換得到服從，投入需要專家權和參照權。", "An employee wants to learn digital tools but has never been trained.": "一位員工想學數位工具，卻從沒受過訓練。", "R2, so S2 Coaching": "R2，用 S2 教練型", "R1, so S1 Directing": "R1，用 S1 指導型", "R4, so S4 Delegating": "R4，所以用 S4 授權型", "Willing but not yet able: teach the skill and keep up his confidence.": "有意願但還不會：教他技能，同時維持他的信心。", "He is willing, so he is not R1.": "他有意願，所以不是 R1。", "He cannot do it yet, so delegating would leave him alone with a task he cannot do.": "他還不會，授權等於讓他獨自面對做不到的任務。", "Goal setting": "目標設定", "Emotional intelligence": "情緒智商", "Job Characteristics Model": "工作特性模型", "Theory X/Y": "X／Y 理論", "Theory X": "X 理論", "Theory Y": "Y 理論", "R4 readiness": "R4 準備度", "R3, so S3 Supporting": "R3，用 S3 支持型", "Empathy (EQ)": "同理心（EQ）", "Read each sign from ABC Company, then choose the framework that explains it best.": "閱讀 ABC Company 的每個現象，選出最能解釋它的框架。", "Mr.B finishes a difficult job and gets the same treatment as everyone else.": "Mr.B 完成困難的工作，待遇卻跟大家一樣。", "Mr.B does the same task every day.": "Mr.B 每天做同樣的工作。", "The manager says “Do a better job next time.”": "主管說「下次做好一點」。", "Mr.A thinks workers avoid responsibility, so he keeps reminding them.": "Mr.A 認為員工逃避責任，所以一直提醒。", "A worker misunderstands a new task but wants to learn it.": "員工誤解新任務，但願意學。", "Mr.B says his manager does not understand his problems.": "Mr.B 說主管不懂他的困難。", "Recognition is a motivator, and it is missing.": "肯定是激勵因子，這裡缺了。", "The target is fine here. Good work gets no response.": "這裡目標沒問題，是做得好沒有回應。", "The complaint is about recognition, before any question of style.": "這裡抱怨的是沒被肯定，還沒談到領導風格。", "EQ is about emotions and relationships.": "EQ 談的是情緒和關係。", "Low skill variety makes a job less motivating.": "技能多樣性低，工作就比較沒動力。", "Theory X/Y is about what a manager assumes.": "Theory X/Y 談的是主管的假設。", "The job itself is not the problem here. The target is vague.": "這裡不是工作本身的問題，是目標模糊。", "Herzberg explains satisfaction. Here the target is vague.": "Herzberg 解釋滿意度，這裡是目標模糊。", "The goal has no number and no time period.": "這個目標沒有數字，也沒有期限。", "He assumes workers need control.": "他假設員工需要被控制。", "A Theory Y manager would trust workers with responsibility.": "Theory Y 的主管會把責任交給員工。", "R4 describes a follower. This is the manager’s assumption.": "R4 描述的是部屬，這裡是主管的假設。", "This worker is willing, so R1 does not fit.": "這位員工有意願，不是 R1。", "Willing but not yet able: show how and explain why.": "有意願但還不會：示範並說明原因。", "R3 workers already have the skill.": "R3 的員工已經有能力。", "Clear goals would not make him feel understood.": "目標清楚也不會讓他覺得被理解。", "Job design does not explain this relationship.": "工作設計解釋不了這段關係。", "Understanding other people’s feelings is empathy.": "理解別人的感受就是同理心。"};
+window.MgmtSetText = function(el, en, zh) {
+  el.textContent = en;
+  if (zh === undefined) zh = window.MgmtZh[en.trim()];
+  if (!zh) { const m = en.match(/^Item (\d+) of (\d+)(?: · (\d+) \/ (\d+) correct)?$/); if (m) zh = '第 '+m[1]+'／'+m[2]+' 題'+(m[3] ? '・'+m[3]+'／'+m[4]+' 題答對' : ''); }
+  if (zh) { const z=document.createElement('span'); z.className='zh-full'; z.lang='zh-Hant'; z.textContent=zh; el.append(z); }
+};
+window.MgmtQuizExplain = function(panel, labels, reasons, correct, chosen) {
+  const ok = chosen === correct;
+  const english = ok ? 'Correct. '+reasons[chosen] : 'Not quite. Best answer: '+labels[correct]+'. '+reasons[chosen];
+  const chinese = ok ? '答對了。'+window.MgmtZh[reasons[chosen]] : '答錯了。正確答案：'+window.MgmtZh[labels[correct]]+'。'+window.MgmtZh[reasons[chosen]];
+  window.MgmtSetText(panel, english, chinese); panel.hidden=false;
+};
+</script><script>
+/* Shared Management classification cards, adapted from the Session 4 quiz. */
+window.MgmtQuiz = function(host, title, instruction, items) {
+  const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) window.MgmtSetText(e, text); if (cls) e.className = cls; return e; };
+  host.classList.add('mw');
+  const head = make('div', null, 'g-head');
+  head.append(make('span', 'Classify', 'g-kicker'), make('h4', title), make('p', instruction));
+  const body = make('div', null, 'mw-body'), question = make('p', null, 'qz-item'), options = make('div', null, 'qz-opts grid2'), note = make('div', null, 'g-note'), nav = make('div', null, 'qz-nav'), count = make('span'), next = make('button', 'Next', 'g-btn');
+  note.setAttribute('aria-live', 'polite'); next.type = 'button';
+  nav.append(count, next); body.append(question, options, note, nav); host.append(head, body);
+  let index = 0, score = 0, done = 0, answered = false;
+  function show() {
+    const item = items[index]; answered = false; window.MgmtSetText(question, item.q); options.replaceChildren(); note.textContent = ''; note.hidden = true;
+    window.MgmtSetText(count, 'Item ' + (index + 1) + ' of ' + items.length + (done ? ' · ' + score + ' / ' + done + ' correct' : ''));
+    item.options.forEach((option, choice) => {
+      const button = make('button', null, 'qz-o'); button.type = 'button'; button.append(make('b', option));
+      button.addEventListener('click', () => {
+        if (answered) return; answered = true; done++; const correct = choice === item.answer; if (correct) score++;
+        options.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('right', i === item.answer); b.setAttribute('aria-disabled', 'true'); });
+        if (!correct) button.classList.add('wrong');
+        window.MgmtQuizExplain(note, item.explanationLabels || item.options, item.explanations, item.answer, choice);
+        window.MgmtSetText(count, 'Item ' + (index + 1) + ' of ' + items.length + ' · ' + score + ' / ' + done + ' correct');
+      });
+      options.append(button);
+    });
+  }
+  next.addEventListener('click', () => { index = (index + 1) % items.length; show(); }); show();
+};
+</script><script>
+(function(){
+ const W={};
+ W['abc-sort']=host=>window.MgmtQuiz(host,"Which framework fits?","Read each sign from ABC Company, then choose the framework that explains it best.",[{"q": "Mr.B finishes a difficult job and gets the same treatment as everyone else.", "options": ["Herzberg", "Goal setting", "Situational leadership"], "answer": 0, "explanations": ["Recognition is a motivator, and it is missing.", "The target is fine here. Good work gets no response.", "The complaint is about recognition, before any question of style."]}, {"q": "Mr.B does the same task every day.", "options": ["Emotional intelligence", "Job Characteristics Model", "Theory X/Y"], "answer": 1, "explanations": ["EQ is about emotions and relationships.", "Low skill variety makes a job less motivating.", "Theory X/Y is about what a manager assumes."]}, {"q": "The manager says “Do a better job next time.”", "options": ["Job Characteristics Model", "Herzberg", "Goal setting"], "answer": 2, "explanations": ["The job itself is not the problem here. The target is vague.", "Herzberg explains satisfaction. Here the target is vague.", "The goal has no number and no time period."]}, {"q": "Mr.A thinks workers avoid responsibility, so he keeps reminding them.", "options": ["Theory X", "Theory Y", "R4 readiness"], "answer": 0, "explanations": ["He assumes workers need control.", "A Theory Y manager would trust workers with responsibility.", "R4 describes a follower. This is the manager’s assumption."]}, {"q": "A worker misunderstands a new task but wants to learn it.", "options": ["R1, so S1 Directing", "R2, so S2 Coaching", "R3, so S3 Supporting"], "answer": 1, "explanations": ["This worker is willing, so R1 does not fit.", "Willing but not yet able: show how and explain why.", "R3 workers already have the skill."]}, {"q": "Mr.B says his manager does not understand his problems.", "options": ["Goal setting", "Job Characteristics Model", "Empathy (EQ)"], "answer": 2, "explanations": ["Clear goals would not make him feel understood.", "Job design does not explain this relationship.", "Understanding other people’s feelings is empathy."]}]);
+ const header=document.querySelector('.top');function measureHeader(){document.documentElement.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}if('ResizeObserver'in window)new ResizeObserver(measureHeader).observe(header);measureHeader();
+ window.MgmtWidgets={mount(root){root.querySelectorAll('[data-mw]').forEach(host=>{if(!host.dataset.ready&&W[host.dataset.mw]){host.dataset.ready='1';W[host.dataset.mw](host)}})}};
+})();
+</script><script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim(); const z=h.querySelector(':scope > .zh-full'); if(z)a.append(z.cloneNode(true));
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); window.MgmtSetText(all, open ? 'Hide all answers' : 'Show all answers');
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script><script>
+(function(){
+ document.querySelectorAll('.ev-tabs').forEach(set=>{
+  const tabs=set.querySelector('[role=tablist]'),btns=[...tabs.querySelectorAll('[role=tab]')],panels=btns.map(b=>document.getElementById(b.getAttribute('aria-controls')));
+  function pick(i,f){btns.forEach((b,j)=>{const on=i===j;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;panels[j].hidden=!on});if(f)btns[i].focus()}
+  btns.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick((i+(e.key==='ArrowRight'?1:btns.length-1))%btns.length,true)}})});
+  tabs.hidden=false;pick(0);
+ });
+})();
+</script><script>
+(function(){
+ const zh=document.getElementById('zhToggle'),label=document.getElementById('zhModeLabel');
+ function syncOptions(){document.querySelectorAll('option[data-en]').forEach(o=>o.textContent=o.dataset.en+(zh.checked&&o.dataset.zh?'／'+o.dataset.zh:''))}
+ function setChinese(on){zh.checked=on;document.body.classList.toggle('show-zh',on);label.textContent=on?'ON':'OFF';syncOptions()}
+ setChinese(false);zh.addEventListener('change',()=>setChinese(zh.checked));
+ const practice=document.getElementById('practiceToggle'),state=document.getElementById('practiceState'),stateZh=document.getElementById('practiceChinese');
+ practice.addEventListener('click',()=>{const on=practice.getAttribute('aria-pressed')!=='true';practice.setAttribute('aria-pressed',String(on));state.textContent=on?'On':'Off';stateZh.textContent=on?'練習模式：開啟':'練習模式：關閉';document.querySelectorAll('.practice-prompt').forEach(p=>p.hidden=!on)});
+})();
+</script></body></html>
